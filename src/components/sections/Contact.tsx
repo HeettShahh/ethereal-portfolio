@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'hello@example.com', href: 'mailto:hello@example.com' },
@@ -32,16 +33,36 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: 'Message sent!',
-      description: 'Thank you for reaching out. I\'ll get back to you soon.',
-    });
-    
-    setFormData({ name: '', email: '', message: '' });
-    setIsSubmitting(false);
+    try {
+      if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+        throw new Error('Please fill in all fields');
+      }
+
+      const { error } = await supabase
+        .from('contact_messages')
+        .insert({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+        });
+
+      if (error) throw error;
+      
+      toast({
+        title: 'Message sent!',
+        description: 'Thank you for reaching out. I\'ll get back to you soon.',
+      });
+      
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error: any) {
+      toast({
+        title: 'Error sending message',
+        description: error.message || 'Please try again later.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -81,7 +102,7 @@ export default function Contact() {
                   className="flex items-center gap-4 p-4 rounded-xl glass border border-border/50 hover:border-accent/50 transition-colors"
                 >
                   <div className="w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center">
-                    <info.icon className="w-5 h-5 text-white" />
+                    <info.icon className="w-5 h-5 text-primary-foreground" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">{info.label}</p>
@@ -132,6 +153,7 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
+                  maxLength={100}
                   className="bg-background/50"
                 />
               </div>
@@ -147,6 +169,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
+                  maxLength={255}
                   className="bg-background/50"
                 />
               </div>
@@ -162,6 +185,7 @@ export default function Contact() {
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   required
                   rows={5}
+                  maxLength={1000}
                   className="bg-background/50 resize-none"
                 />
               </div>
@@ -169,13 +193,13 @@ export default function Contact() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-primary hover:opacity-90 text-white py-6 rounded-xl glow"
+                className="w-full bg-gradient-primary hover:opacity-90 text-primary-foreground py-6 rounded-xl glow"
               >
                 {isSubmitting ? (
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                    className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
+                    className="w-5 h-5 border-2 border-primary-foreground border-t-transparent rounded-full"
                   />
                 ) : (
                   <span className="flex items-center gap-2">
