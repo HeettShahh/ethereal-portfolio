@@ -1,6 +1,8 @@
 import { ThemeProvider } from '@/contexts/ThemeContext';
+import { ScrollProvider } from '@/contexts/ScrollContext';
 import AnimatedBackground from '@/components/backgrounds/AnimatedBackground';
 import Navbar from '@/components/navigation/Navbar';
+import { ScrollProgressIndicator } from '@/components/scroll';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Skills from '@/components/sections/Skills';
@@ -15,22 +17,25 @@ import Footer from '@/components/sections/Footer';
 const Index = () => {
   return (
     <ThemeProvider>
-      <div className="relative min-h-screen overflow-x-hidden">
-        <AnimatedBackground />
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Education />
-          <Certificates />
-          <Hobbies />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+      <ScrollProvider>
+        <div className="relative min-h-screen overflow-x-hidden">
+          <AnimatedBackground />
+          <Navbar />
+          <ScrollProgressIndicator />
+          <main>
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Education />
+            <Certificates />
+            <Hobbies />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </ScrollProvider>
     </ThemeProvider>
   );
 };
