@@ -6,6 +6,7 @@ import { ScrollProgressIndicator } from '@/components/scroll';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import GalaxySection from '@/components/sections/GalaxySection';
+import SkillTreeSection from '@/components/sections/SkillTreeSection';
 import Skills from '@/components/sections/Skills';
 import Projects from '@/components/sections/Projects';
 import Experience from '@/components/sections/Experience';
@@ -27,6 +28,7 @@ const Index = () => {
             <Hero />
             <About />
             <GalaxySection />
+            <SkillTreeSection />
             <Skills />
             <Projects />
             <Experience />
