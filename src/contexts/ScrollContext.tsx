@@ -120,3 +120,15 @@ export function useScrollContext() {
   }
   return context;
 }
+
+// Alias for convenience - includes both progress and currentStage
+export function useScrollProgress() {
+  const context = useScrollContext();
+  return {
+    progress: context.scrollProgress,
+    currentStage: context.currentStage,
+    velocity: context.velocity,
+    direction: context.direction,
+    isScrolling: context.isScrolling,
+  };
+}
