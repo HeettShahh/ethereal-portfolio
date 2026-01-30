@@ -1,11 +1,22 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, Sparkles, Gamepad2 } from 'lucide-react';
+import { ArrowDown, Sparkles, Gamepad2, Terminal } from 'lucide-react';
 import { useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { ParallaxFloat } from '@/components/scroll';
+import { RollingText } from '@/components/effects/TypewriterText';
+import GlassButton from '@/components/effects/GlassButton';
+import EyeFollowCursor from '@/components/effects/EyeFollowCursor';
 
 const heroText = "Building Digital Experiences That Matter";
 const words = heroText.split(' ');
+
+const roles = [
+  'Full-Stack Developer',
+  'UI/UX Enthusiast',
+  'Open Source Contributor',
+  'Problem Solver',
+  'Creative Technologist',
+];
 
 // Floating geometric shapes for parallax effect
 const shapes = [
@@ -27,7 +38,6 @@ export default function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.9]);
-  const blur = useTransform(scrollYProgress, [0, 0.5], [0, 10]);
 
   return (
     <section
@@ -39,7 +49,7 @@ export default function Hero() {
       {shapes.map((shape, index) => (
         <ParallaxFloat key={index} index={index} className="absolute pointer-events-none">
           <motion.div
-            className={`absolute opacity-20`}
+            className="absolute opacity-20"
             style={{ 
               left: shape.x, 
               top: shape.y,
@@ -51,11 +61,11 @@ export default function Hero() {
             transition={{ delay: 1 + index * 0.1, duration: 0.6 }}
           >
             {shape.type === 'circle' && (
-              <div className={`w-full h-full rounded-full border-2 border-${shape.color}/30 bg-${shape.color}/5`} />
+              <div className="w-full h-full rounded-full border-2 border-accent/30 bg-accent/5" />
             )}
             {shape.type === 'square' && (
               <div 
-                className={`w-full h-full border-2 border-${shape.color}/30 bg-${shape.color}/5`}
+                className="w-full h-full border-2 border-accent/30 bg-accent/5"
                 style={{ transform: `rotate(${shape.rotate || 0}deg)` }}
               />
             )}
@@ -65,7 +75,7 @@ export default function Hero() {
                 style={{
                   borderLeft: `${shape.size / 2}px solid transparent`,
                   borderRight: `${shape.size / 2}px solid transparent`,
-                  borderBottom: `${shape.size}px solid hsl(var(--${shape.color}) / 0.1)`,
+                  borderBottom: `${shape.size}px solid hsl(var(--accent) / 0.1)`,
                 }}
               />
             )}
@@ -77,6 +87,16 @@ export default function Hero() {
         style={{ y, opacity, scale }}
         className="container mx-auto px-4 text-center relative z-10"
       >
+        {/* Eye Follow Cursor (Optional - top corner) */}
+        <motion.div
+          className="absolute top-0 right-0 hidden lg:block"
+          initial={{ opacity: 0, scale: 0 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 2, duration: 0.5 }}
+        >
+          <EyeFollowCursor size={40} />
+        </motion.div>
+
         {/* Scroll Controller Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -125,6 +145,17 @@ export default function Hero() {
           ))}
         </h1>
 
+        {/* Rolling Text Subtitle */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          className="flex items-center justify-center gap-2 text-xl sm:text-2xl mb-6"
+        >
+          <span className="text-muted-foreground">I'm a</span>
+          <RollingText phrases={roles} className="min-w-[280px]" interval={2500} />
+        </motion.div>
+
         {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -132,32 +163,33 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 1 }}
           className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
         >
-          Full-stack developer specializing in creating elegant, performant, and 
-          user-centric digital solutions. Passionate about clean code and beautiful design.
+          Passionate about clean code, beautiful design, and creating 
+          user-centric digital solutions that make a difference.
         </motion.p>
 
-        {/* CTA Buttons */}
+        {/* CTA Buttons with Glass Effect */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.2 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <Button
-            size="lg"
-            className="bg-gradient-primary hover:opacity-90 text-white px-8 py-6 text-lg rounded-xl glow"
-            asChild
-          >
-            <a href="#projects">View My Work</a>
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="px-8 py-6 text-lg rounded-xl border-2"
-            asChild
-          >
-            <a href="#contact">Get in Touch</a>
-          </Button>
+          <GlassButton variant="glow" size="lg" onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Sparkles className="w-5 h-5" />
+            View My Work
+          </GlassButton>
+          
+          <GlassButton variant="shimmer" size="lg" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+            Get in Touch
+          </GlassButton>
+          
+          <GlassButton variant="pulse" size="lg" onClick={() => {
+            // Dispatch keyboard event to open terminal
+            window.dispatchEvent(new KeyboardEvent('keydown', { key: '`', ctrlKey: true }));
+          }}>
+            <Terminal className="w-5 h-5" />
+            Open Terminal
+          </GlassButton>
         </motion.div>
 
         {/* Scroll Indicator - Enhanced */}
