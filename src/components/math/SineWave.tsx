@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useCallback } from 'react';
 
 interface SineWaveProps {
   amplitude?: number;
@@ -14,14 +14,15 @@ interface SineWaveProps {
 export default function SineWave({
   amplitude = 50,
   frequency = 2,
-  color = '#8b5cf6',
+  color = 'hsl(var(--accent))',
   strokeWidth = 2,
   className = '',
   animated = true,
-  interactive = false,
+  interactive = true,
 }: SineWaveProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mouseY, setMouseY] = useState(0);
+  const [mouseX, setMouseX] = useState(0.5);
   const [phase, setPhase] = useState(0);
   
   const { scrollYProgress } = useScroll({
@@ -30,7 +31,6 @@ export default function SineWave({
   });
   
   const springPhase = useSpring(scrollYProgress, { stiffness: 50, damping: 20 });
-  const scrollPhase = useTransform(springPhase, [0, 1], [0, Math.PI * 4]);
   
   // Animation loop for continuous wave motion
   useEffect(() => {
@@ -38,7 +38,7 @@ export default function SineWave({
     
     let animationFrame: number;
     const animate = () => {
-      setPhase(prev => (prev + 0.02) % (Math.PI * 2));
+      setPhase(prev => (prev + 0.03) % (Math.PI * 2));
       animationFrame = requestAnimationFrame(animate);
     };
     animationFrame = requestAnimationFrame(animate);
@@ -54,7 +54,9 @@ export default function SineWave({
       if (containerRef.current) {
         const rect = containerRef.current.getBoundingClientRect();
         const normalizedY = (e.clientY - rect.top) / rect.height - 0.5;
+        const normalizedX = (e.clientX - rect.left) / rect.width;
         setMouseY(normalizedY * 2);
+        setMouseX(normalizedX);
       }
     };
     
@@ -62,8 +64,8 @@ export default function SineWave({
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [interactive]);
   
-  // Generate wave path
-  const generatePath = (phaseOffset: number, amplitudeMultiplier: number = 1) => {
+  // Generate wave path with mouse interaction
+  const generatePath = useCallback((phaseOffset: number, amplitudeMultiplier: number = 1) => {
     const points: string[] = [];
     const width = 400;
     const height = 150;
@@ -71,17 +73,25 @@ export default function SineWave({
     
     for (let x = 0; x <= width; x += 2) {
       const normalizedX = x / width;
+      
+      // Distance from mouse affects amplitude locally
+      const distFromMouse = Math.abs(normalizedX - mouseX);
+      const mouseInfluence = Math.max(0, 1 - distFromMouse * 2);
+      
       const y = centerY + Math.sin(normalizedX * frequency * Math.PI * 2 + phaseOffset) 
         * amplitude * amplitudeMultiplier 
-        * (1 + mouseY * 0.3);
+        * (1 + mouseY * 0.5 * mouseInfluence);
       points.push(`${x === 0 ? 'M' : 'L'} ${x} ${y}`);
     }
     
     return points.join(' ');
-  };
+  }, [amplitude, frequency, mouseX, mouseY]);
 
   return (
-    <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
+    <div 
+      ref={containerRef} 
+      className={`relative overflow-hidden cursor-crosshair ${className}`}
+    >
       <svg 
         viewBox="0 0 400 150" 
         className="w-full h-full"
@@ -108,8 +118,18 @@ export default function SineWave({
           fill="none"
           stroke={color}
           strokeWidth={strokeWidth * 4}
-          strokeOpacity={0.1}
+          strokeOpacity={0.15}
           filter="url(#glow)"
+        />
+        
+        {/* Secondary trailing wave */}
+        <motion.path
+          d={generatePath(phase - 1, 0.5)}
+          fill="none"
+          stroke={color}
+          strokeWidth={strokeWidth * 0.5}
+          strokeOpacity={0.3}
+          strokeDasharray="6 12"
         />
         
         {/* Main wave */}
@@ -124,26 +144,53 @@ export default function SineWave({
           transition={{ duration: 2, ease: 'easeOut' }}
         />
         
-        {/* Secondary trailing wave */}
+        {/* Tertiary wave */}
         <motion.path
-          d={generatePath(phase - 0.5, 0.6)}
+          d={generatePath(phase + 0.5, 0.6)}
           fill="none"
           stroke={color}
-          strokeWidth={strokeWidth * 0.5}
+          strokeWidth={strokeWidth * 0.3}
           strokeOpacity={0.4}
-          strokeDasharray="4 8"
         />
+        
+        {/* Interactive cursor indicator */}
+        {interactive && (
+          <motion.circle
+            cx={mouseX * 400}
+            cy={75 + mouseY * 30}
+            r={4}
+            fill={color}
+            animate={{
+              scale: [1, 1.5, 1],
+              opacity: [0.5, 1, 0.5],
+            }}
+            transition={{ duration: 1, repeat: Infinity }}
+          />
+        )}
       </svg>
       
-      {/* Equation overlay */}
+      {/* Equation overlay with values */}
       <motion.div
-        className="absolute bottom-2 right-4 text-xs font-mono text-white/40"
+        className="absolute bottom-2 left-4 right-4 flex justify-between text-xs font-mono text-foreground/40"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
       >
-        y = A·sin(ωx + φ)
+        <span>y = A·sin(ωx + φ)</span>
+        <span>A={amplitude} | ω={frequency} | φ={phase.toFixed(2)}</span>
       </motion.div>
+      
+      {/* Interactive hint */}
+      {interactive && (
+        <motion.div
+          className="absolute top-2 right-4 text-xs text-foreground/30"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2 }}
+        >
+          Move mouse to interact
+        </motion.div>
+      )}
     </div>
   );
 }

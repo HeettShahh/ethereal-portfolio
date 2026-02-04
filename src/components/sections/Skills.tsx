@@ -1,5 +1,5 @@
 import { motion, useInView } from 'framer-motion';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 
 const skills = [
   { name: 'React', level: 95, category: 'Frontend' },
@@ -16,13 +16,14 @@ const skills = [
   { name: 'Git', level: 90, category: 'Tools' },
 ];
 
-// Duplicate for infinite scroll
-const allSkills = [...skills, ...skills];
+// Create stable arrays for both rows
+const row1Skills = [...skills, ...skills];
+const row2Skills = [...[...skills].reverse(), ...[...skills].reverse()];
 
 export default function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: '-100px' });
-  const [isPaused, setIsPaused] = useState(false);
+  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
   return (
     <section id="skills" className="py-24 relative z-10 overflow-hidden">
@@ -42,43 +43,51 @@ export default function Skills() {
         </motion.div>
       </div>
 
-      {/* Infinite Scroll Container */}
-      <div 
-        className="relative"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
+      {/* Infinite Scroll Container - ALWAYS animating */}
+      <div className="relative">
         {/* Gradient Masks */}
         <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-        {/* Row 1 - Left to Right */}
+        {/* Row 1 - Left to Right - CONTINUOUS animation */}
         <motion.div
           className="flex gap-6 mb-6"
-          animate={isPaused ? {} : { x: ['0%', '-50%'] }}
+          animate={{ x: ['0%', '-50%'] }}
           transition={{
             duration: 30,
             repeat: Infinity,
             ease: 'linear',
           }}
         >
-          {allSkills.map((skill, index) => (
-            <SkillCard key={`row1-${index}`} skill={skill} />
+          {row1Skills.map((skill, index) => (
+            <SkillCard 
+              key={`row1-${index}`} 
+              skill={skill} 
+              isHovered={hoveredCard === index}
+              onHover={() => setHoveredCard(index)}
+              onLeave={() => setHoveredCard(null)}
+            />
           ))}
         </motion.div>
 
-        {/* Row 2 - Right to Left */}
+        {/* Row 2 - Right to Left - CONTINUOUS animation */}
         <motion.div
           className="flex gap-6"
-          animate={isPaused ? {} : { x: ['-50%', '0%'] }}
+          animate={{ x: ['-50%', '0%'] }}
           transition={{
             duration: 35,
             repeat: Infinity,
             ease: 'linear',
           }}
         >
-          {allSkills.reverse().map((skill, index) => (
-            <SkillCard key={`row2-${index}`} skill={skill} />
+          {row2Skills.map((skill, index) => (
+            <SkillCard 
+              key={`row2-${index}`} 
+              skill={skill}
+              isHovered={hoveredCard === index + 100}
+              onHover={() => setHoveredCard(index + 100)}
+              onLeave={() => setHoveredCard(null)}
+            />
           ))}
         </motion.div>
       </div>
@@ -86,31 +95,53 @@ export default function Skills() {
   );
 }
 
-function SkillCard({ skill }: { skill: typeof skills[0] }) {
+function SkillCard({ 
+  skill, 
+  isHovered, 
+  onHover, 
+  onLeave 
+}: { 
+  skill: typeof skills[0];
+  isHovered?: boolean;
+  onHover?: () => void;
+  onLeave?: () => void;
+}) {
   return (
     <motion.div
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
       whileHover={{ scale: 1.05, y: -5 }}
-      className="flex-shrink-0 w-64 p-6 rounded-2xl glass border border-border/50 cursor-default"
+      className="flex-shrink-0 w-64 p-6 rounded-2xl glass border border-border/50 cursor-default relative overflow-hidden"
     >
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold text-lg">{skill.name}</h3>
-        <span className="text-xs px-2 py-1 rounded-full bg-accent/20 text-accent">
-          {skill.category}
-        </span>
-      </div>
+      {/* Shimmer effect on hover */}
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        initial={{ x: '-100%' }}
+        animate={isHovered ? { x: '100%' } : { x: '-100%' }}
+        transition={{ duration: 0.6 }}
+      />
       
-      {/* Progress Bar */}
-      <div className="h-2 bg-muted rounded-full overflow-hidden">
-        <motion.div
-          className="h-full bg-gradient-primary rounded-full"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${skill.level}%` }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-        />
-      </div>
-      <div className="flex justify-between mt-2 text-sm text-muted-foreground">
-        <span>Proficiency</span>
-        <span className="font-medium text-foreground">{skill.level}%</span>
+      <div className="relative z-10">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-semibold text-lg">{skill.name}</h3>
+          <span className="text-xs px-2 py-1 rounded-full bg-accent/20 text-accent">
+            {skill.category}
+          </span>
+        </div>
+        
+        {/* Progress Bar */}
+        <div className="h-2 bg-muted rounded-full overflow-hidden">
+          <motion.div
+            className="h-full bg-gradient-primary rounded-full"
+            initial={{ width: 0 }}
+            whileInView={{ width: `${skill.level}%` }}
+            transition={{ duration: 1, ease: 'easeOut' }}
+          />
+        </div>
+        <div className="flex justify-between mt-2 text-sm text-muted-foreground">
+          <span>Proficiency</span>
+          <span className="font-medium text-foreground">{skill.level}%</span>
+        </div>
       </div>
     </motion.div>
   );

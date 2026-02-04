@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { Code, Calculator, TrendingUp, ChevronDown } from 'lucide-react';
+import { Code, Calculator, TrendingUp, ChevronDown, Orbit, Sparkles } from 'lucide-react';
 import { GalaxyNavigator } from '@/components/galaxy';
 
 const domainInfo = [
@@ -48,12 +48,22 @@ export default function GalaxySection() {
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
       >
+        <motion.div
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-accent/30 mb-4"
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          transition={{ type: 'spring', delay: 0.2 }}
+        >
+          <Orbit className="w-4 h-4 text-accent" />
+          <span className="text-sm text-muted-foreground">Black Hole Navigator</span>
+        </motion.div>
+        
         <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
           My Universe of Knowledge
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           Three interconnected domains forming a galaxy of expertise. 
-          Drag to explore, zoom to discover, hover to learn.
+          Drag to explore, zoom to discover, click to travel through space.
         </p>
       </motion.div>
 
@@ -69,33 +79,53 @@ export default function GalaxySection() {
           return (
             <motion.div
               key={domain.id}
-              className="relative p-6 rounded-2xl bg-card/50 backdrop-blur-lg border border-white/10 overflow-hidden group"
+              className="relative p-6 rounded-2xl bg-card/50 backdrop-blur-lg border border-white/10 overflow-hidden group cursor-pointer"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
               whileHover={{ scale: 1.02, y: -5 }}
+              onClick={() => setShowExplorer(true)}
             >
-              {/* Gradient background on hover */}
+              {/* Animated gradient background */}
               <motion.div
-                className={`absolute inset-0 bg-gradient-to-br ${domain.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
+                className={`absolute inset-0 bg-gradient-to-br ${domain.color} opacity-0 group-hover:opacity-15 transition-opacity duration-500`}
               />
               
+              {/* Sparkle effects on hover */}
+              <motion.div
+                className="absolute top-4 right-4"
+                initial={{ opacity: 0, rotate: 0 }}
+                whileHover={{ opacity: 1, rotate: 180 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Sparkles className="w-5 h-5 text-white/50" />
+              </motion.div>
+              
               <div className="relative z-10">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${domain.color} flex items-center justify-center mb-4`}>
+                <motion.div 
+                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${domain.color} flex items-center justify-center mb-4 shadow-lg`}
+                  whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+                  transition={{ duration: 0.5 }}
+                >
                   <Icon className="w-6 h-6 text-white" />
-                </div>
+                </motion.div>
                 
-                <h3 className="text-xl font-bold text-foreground mb-2">{domain.title}</h3>
+                <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-gradient transition-colors duration-300">
+                  {domain.title}
+                </h3>
                 <p className="text-muted-foreground text-sm mb-4">{domain.description}</p>
                 
                 <div className="flex flex-wrap gap-2">
-                  {domain.skills.map((skill) => (
-                    <span
+                  {domain.skills.map((skill, i) => (
+                    <motion.span
                       key={skill}
-                      className="px-2 py-1 text-xs rounded-full bg-white/10 text-foreground/80"
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                      transition={{ delay: 0.5 + i * 0.1 }}
+                      className="px-2 py-1 text-xs rounded-full bg-white/10 text-foreground/80 group-hover:bg-white/20 transition-colors"
                     >
                       {skill}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>
@@ -113,11 +143,17 @@ export default function GalaxySection() {
       >
         <motion.button
           onClick={() => setShowExplorer(!showExplorer)}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium shadow-lg hover:shadow-purple-500/25 transition-shadow"
+          className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 text-white font-medium shadow-lg hover:shadow-purple-500/25 transition-shadow relative overflow-hidden group"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          {showExplorer ? 'Hide' : 'Launch'} Galaxy Explorer
+          {/* Shimmer effect */}
+          <motion.div
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+          />
+          
+          <Orbit className="w-5 h-5" />
+          {showExplorer ? 'Hide' : 'Launch'} Black Hole Explorer
           <motion.span
             animate={{ rotate: showExplorer ? 180 : 0 }}
             transition={{ duration: 0.3 }}
@@ -137,7 +173,7 @@ export default function GalaxySection() {
         }}
         transition={{ duration: 0.5, ease: 'easeInOut' }}
       >
-        <div className="relative h-[600px] rounded-2xl overflow-hidden border border-white/10 bg-slate-950/80 backdrop-blur-xl">
+        <div className="relative h-[600px] rounded-2xl overflow-hidden border border-white/10 bg-slate-950/80 backdrop-blur-xl shadow-2xl">
           {showExplorer && <GalaxyNavigator />}
         </div>
       </motion.div>
