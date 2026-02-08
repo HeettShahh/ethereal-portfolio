@@ -6,12 +6,10 @@ import GravityParticles from '@/components/effects/GravityParticles';
 import Navbar from '@/components/navigation/Navbar';
 import { ScrollProgressIndicator } from '@/components/scroll';
 import { Terminal } from '@/components/terminal';
+import ChatBot from '@/components/chatbot/ChatBot';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
-import GalaxySection from '@/components/sections/GalaxySection';
-import SkillTreeSection from '@/components/sections/SkillTreeSection';
-import LivingMathSection from '@/components/sections/LivingMathSection';
-import FinanceSection from '@/components/sections/FinanceSection';
+import ThemePlayground from '@/components/sections/ThemePlayground';
 import Skills from '@/components/sections/Skills';
 import Projects from '@/components/sections/Projects';
 import Experience from '@/components/sections/Experience';
@@ -35,17 +33,15 @@ const Index = () => {
             <Navbar />
             <ScrollProgressIndicator />
             
-            {/* Terminal (Phase 6) */}
+            {/* Terminal & ChatBot */}
             <Terminal />
+            <ChatBot />
             
             {/* Main content */}
             <main>
               <Hero />
               <About />
-              <GalaxySection />
-              <SkillTreeSection />
-              <LivingMathSection />
-              <FinanceSection />
+              <ThemePlayground />
               <Skills />
               <Projects />
               <Experience />
