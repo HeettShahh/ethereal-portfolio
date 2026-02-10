@@ -230,7 +230,7 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
         );
         break;
 
-      case 'theme':
+      case 'theme': {
         const themeName = args[0] as ThemeName;
         if (themeName && themeConfig[themeName]) {
           setTheme(themeName);
@@ -243,8 +243,9 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
           addToHistory(`Available themes:\n${themes}\n\nUsage: theme <name>`, 'output');
         }
         break;
+      }
 
-      case 'animate':
+      case 'animate': {
         const animType = args[0] || 'confetti';
         if (ANIMATIONS.includes(animType)) {
           triggerAnimation(animType);
@@ -253,22 +254,26 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
           addToHistory(`Available animations: ${ANIMATIONS.join(', ')}`, 'output');
         }
         break;
+      }
 
-      case 'secret':
+      case 'secret': {
         const secret = SECRETS[Math.floor(Math.random() * SECRETS.length)];
         addToHistory(secret, 'success');
         triggerAnimation('confetti');
         break;
+      }
 
-      case 'joke':
+      case 'joke': {
         const joke = JOKES[Math.floor(Math.random() * JOKES.length)];
         addToHistory(joke, 'success');
         break;
+      }
 
-      case 'motivate':
+      case 'motivate': {
         const quote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
         addToHistory(quote, 'success');
         break;
+      }
 
       case 'coffee':
         addToHistory(`
@@ -339,6 +344,7 @@ You just got Rickrolled! 🕺
 
       case 'hi':
       case 'hello':
+      {
         const greetings = [
           "👋 Hey there, fellow developer!",
           "🙌 Hello! Ready to explore?",
@@ -348,6 +354,7 @@ You just got Rickrolled! 🕺
         ];
         addToHistory(greetings[Math.floor(Math.random() * greetings.length)], 'success');
         break;
+      }
 
       case 'bye':
         addToHistory('👋 Goodbye! Come back soon! (But you\'re still here...)', 'success');
@@ -547,7 +554,7 @@ You just got Rickrolled! 🕺
         triggerAnimation('glow');
         break;
 
-      case 'sudo':
+      case 'sudo': {
         const sudoResponses = [
           "🔐 Nice try! You need actual sudo privileges for that. 😏",
           "🛡️ Permission denied. Only coffee can give you root access here.",
@@ -556,6 +563,7 @@ You just got Rickrolled! 🕺
         ];
         addToHistory(sudoResponses[Math.floor(Math.random() * sudoResponses.length)], 'error');
         break;
+      }
 
       case 'neofetch':
         addToHistory(
@@ -576,7 +584,7 @@ You just got Rickrolled! 🕺
         );
         break;
 
-      case 'fortune':
+      case 'fortune': {
         const fortunes = [
           '"The only way to do great work is to love what you do." - Steve Jobs',
           '"Code is like humor. When you have to explain it, it\'s bad." - Cory House',
@@ -589,8 +597,9 @@ You just got Rickrolled! 🕺
         ];
         addToHistory(`🔮 ${fortunes[Math.floor(Math.random() * fortunes.length)]}`, 'output');
         break;
+      }
 
-      case 'cowsay':
+      case 'cowsay': {
         const message = args.join(' ') || 'Moo!';
         addToHistory(
           `
@@ -606,8 +615,9 @@ You just got Rickrolled! 🕺
           'output'
         );
         break;
+      }
 
-      case 'goto':
+      case 'goto': {
         const section = args[0];
         if (section) {
           const element = document.getElementById(section);
@@ -621,8 +631,9 @@ You just got Rickrolled! 🕺
           addToHistory('Usage: goto <section-name>\nTry: goto projects, goto skills, goto contact', 'error');
         }
         break;
+      }
 
-      case 'cat':
+      case 'cat': {
         const catSection = args[0];
         if (catSection === 'projects') {
           addToHistory('📁 Projects: E-Commerce Platform, Task Management App, AI Content Generator, Financial Dashboard', 'output');
@@ -634,6 +645,7 @@ You just got Rickrolled! 🕺
           addToHistory('Usage: cat <section>', 'error');
         }
         break;
+      }
 
       case 'credits':
         addToHistory(
@@ -668,7 +680,7 @@ Or just scroll down to the contact section! 📬
         );
         break;
 
-      case 'weather':
+      case 'weather': {
         const weathers = [
           "🌞 Sunny with a chance of commits!",
           "🌧️ Raining bugs... bring an umbrella!",
@@ -678,6 +690,7 @@ Or just scroll down to the contact section! 📬
         ];
         addToHistory(weathers[Math.floor(Math.random() * weathers.length)], 'success');
         break;
+      }
 
       default:
         if (trimmedCommand) {
