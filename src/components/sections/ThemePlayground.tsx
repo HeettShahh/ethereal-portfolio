@@ -3,24 +3,23 @@ import GalaxySection from './GalaxySection';
 import SkillTreeSection from './SkillTreeSection';
 import LivingMathSection from './LivingMathSection';
 import FinanceSection from './FinanceSection';
+import TechPlayground from './TechPlayground';
+import MinimalistPlayground from './MinimalistPlayground';
+import GlassPlayground from './GlassPlayground';
 
 /**
  * Theme-specific playground sections.
- * - Galaxy theme: Black Hole Navigator + Skill Tree
- * - Math theme: Living Mathematics (only)
- * - Stock theme: Finance Simulation (only)  
- * - All themes: Skill Tree is always visible
- * - Other themes: Show all playgrounds
+ * Each theme gets its own dedicated playgrounds plus shared ones.
  */
 
-const themePlaygrounds: Record<ThemeName, ('galaxy' | 'skilltree' | 'math' | 'finance')[]> = {
-  professional: ['galaxy', 'skilltree', 'math', 'finance'],
+const themePlaygrounds: Record<ThemeName, ('galaxy' | 'skilltree' | 'math' | 'finance' | 'tech' | 'minimalist' | 'glass')[]> = {
+  professional: ['galaxy', 'skilltree', 'math', 'finance', 'tech'],
   galaxy: ['galaxy', 'skilltree'],
-  tech: ['skilltree', 'math', 'finance'],
-  minimalist: ['skilltree'],
-  math: ['skilltree', 'math'],
-  stock: ['skilltree', 'finance'],
-  glass: ['galaxy', 'skilltree', 'math', 'finance'],
+  tech: ['tech', 'skilltree'],
+  minimalist: ['minimalist', 'skilltree'],
+  math: ['math', 'skilltree'],
+  stock: ['finance', 'skilltree'],
+  glass: ['glass', 'skilltree', 'galaxy'],
 };
 
 export default function ThemePlayground() {
@@ -30,6 +29,9 @@ export default function ThemePlayground() {
   return (
     <>
       {sections.includes('galaxy') && <GalaxySection />}
+      {sections.includes('tech') && <TechPlayground />}
+      {sections.includes('minimalist') && <MinimalistPlayground />}
+      {sections.includes('glass') && <GlassPlayground />}
       {sections.includes('skilltree') && <SkillTreeSection />}
       {sections.includes('math') && <LivingMathSection />}
       {sections.includes('finance') && <FinanceSection />}
