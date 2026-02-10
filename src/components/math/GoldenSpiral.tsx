@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState, useMemo, useEffect } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 
 interface GoldenSpiralProps {
   className?: string;
@@ -41,12 +42,12 @@ export default function GoldenSpiral({
   }, [scrollRotation, manualRotation, isDragging]);
   
   // Drag handlers
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handleMouseDown = (e: ReactMouseEvent<HTMLDivElement>) => {
     setIsDragging(true);
     lastMouseRef.current = { x: e.clientX, y: e.clientY };
   };
   
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (!isDragging || !lastMouseRef.current || !containerRef.current) return;
     
     const rect = containerRef.current.getBoundingClientRect();

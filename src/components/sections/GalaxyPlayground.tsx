@@ -1,20 +1,20 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect, useMemo } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Star, Rocket, Telescope, Orbit } from 'lucide-react';
 
 // ─── Constellation Drawer ───
 function ConstellationDrawer() {
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
-  const svgRef = useRef<SVGSVGElement>(null);
 
-  const handleClick = (e: React.MouseEvent<SVGSVGElement>) => {
+  const handleClick = (e: ReactMouseEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setPoints(prev => [...prev, { x: e.clientX - rect.left, y: e.clientY - rect.top }]);
   };
 
   return (
     <div className="space-y-3">
-      <svg ref={svgRef} onClick={handleClick}
+      <svg onClick={handleClick}
         className="w-full h-64 rounded-xl bg-slate-950 border border-purple-500/20 cursor-crosshair">
         {/* Background stars */}
         {useMemo(() => Array.from({ length: 50 }).map((_, i) => (
@@ -46,53 +46,68 @@ function ConstellationDrawer() {
 
 // ─── Gravity Simulator ───
 function GravitySimulator() {
-  const [bodies, setBodies] = useState([
+  const initialBodies = useMemo(() => ([
     { x: 200, y: 130, vx: 0, vy: 1, mass: 20, color: '#f59e0b' },
     { x: 300, y: 130, vx: 0, vy: -1, mass: 15, color: '#3b82f6' },
     { x: 250, y: 80, vx: 1, vy: 0, mass: 10, color: '#ef4444' },
-  ]);
+  ]), []);
+
+  const [bodies, setBodies] = useState(initialBodies);
   const [trails, setTrails] = useState<{ x: number; y: number; color: string }[][]>([[], [], []]);
+
+  const bodiesRef = useRef(bodies);
+  const trailsRef = useRef(trails);
   const animRef = useRef<number>();
+
+  // Keep refs in sync for non-animation updates (e.g. reset)
+  useEffect(() => { bodiesRef.current = bodies; }, [bodies]);
+  useEffect(() => { trailsRef.current = trails; }, [trails]);
 
   useEffect(() => {
     const G = 0.5;
     const step = () => {
-      setBodies(prev => {
-        const next = prev.map(b => ({ ...b }));
-        for (let i = 0; i < next.length; i++) {
-          for (let j = i + 1; j < next.length; j++) {
-            const dx = next[j].x - next[i].x;
-            const dy = next[j].y - next[i].y;
-            const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 10);
-            const f = (G * next[i].mass * next[j].mass) / (dist * dist);
-            const ax = (f * dx) / dist;
-            const ay = (f * dy) / dist;
-            next[i].vx += ax / next[i].mass;
-            next[i].vy += ay / next[i].mass;
-            next[j].vx -= ax / next[j].mass;
-            next[j].vy -= ay / next[j].mass;
-          }
+      const prevBodies = bodiesRef.current;
+      const next = prevBodies.map(b => ({ ...b }));
+
+      for (let i = 0; i < next.length; i++) {
+        for (let j = i + 1; j < next.length; j++) {
+          const dx = next[j].x - next[i].x;
+          const dy = next[j].y - next[i].y;
+          const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 10);
+          const f = (G * next[i].mass * next[j].mass) / (dist * dist);
+          const ax = (f * dx) / dist;
+          const ay = (f * dy) / dist;
+          next[i].vx += ax / next[i].mass;
+          next[i].vy += ay / next[i].mass;
+          next[j].vx -= ax / next[j].mass;
+          next[j].vy -= ay / next[j].mass;
         }
-        next.forEach(b => { b.x += b.vx; b.y += b.vy; });
-        return next;
-      });
-      setTrails(prev => prev.map((t, i) => {
-        const body = bodies[i];
+      }
+
+      next.forEach(b => { b.x += b.vx; b.y += b.vy; });
+
+      bodiesRef.current = next;
+      setBodies(next);
+
+      const nextTrails = trailsRef.current.map((t, i) => {
+        const body = next[i];
         if (!body) return t;
         return [...t.slice(-40), { x: body.x, y: body.y, color: body.color }];
-      }));
+      });
+      trailsRef.current = nextTrails;
+      setTrails(nextTrails);
+
       animRef.current = requestAnimationFrame(step);
     };
+
     animRef.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(animRef.current!);
-  }, [bodies]);
+  }, []);
 
   const reset = () => {
-    setBodies([
-      { x: 200, y: 130, vx: 0, vy: 1, mass: 20, color: '#f59e0b' },
-      { x: 300, y: 130, vx: 0, vy: -1, mass: 15, color: '#3b82f6' },
-      { x: 250, y: 80, vx: 1, vy: 0, mass: 10, color: '#ef4444' },
-    ]);
+    bodiesRef.current = initialBodies;
+    trailsRef.current = [[], [], []];
+    setBodies(initialBodies);
     setTrails([[], [], []]);
   };
 
