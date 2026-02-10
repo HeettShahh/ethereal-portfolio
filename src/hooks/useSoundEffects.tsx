@@ -3,7 +3,10 @@ import { useCallback, useRef } from 'react';
 // Web Audio API based sound effects
 const createAudioContext = () => {
   if (typeof window !== 'undefined') {
-    return new (window.AudioContext || (window as any).webkitAudioContext)();
+    const Ctx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    return Ctx ? new Ctx() : null;
   }
   return null;
 };

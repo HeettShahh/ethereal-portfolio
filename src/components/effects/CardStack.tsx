@@ -57,7 +57,7 @@ function StackCard({ card, index, totalCards, onRemove }: StackCardProps) {
   const scale = 1 - (totalCards - 1 - index) * 0.05;
   const yOffset = (totalCards - 1 - index) * 10;
 
-  const handleDragEnd = (_: any, info: PanInfo) => {
+  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (Math.abs(info.offset.x) > 150) {
       onRemove();
     }

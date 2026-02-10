@@ -1,4 +1,5 @@
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -55,8 +56,8 @@ function Eye({
   pupilY,
 }: {
   size: number;
-  pupilX: any;
-  pupilY: any;
+  pupilX: MotionValue<number>;
+  pupilY: MotionValue<number>;
 }) {
   return (
     <motion.div
