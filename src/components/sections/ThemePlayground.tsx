@@ -6,20 +6,24 @@ import FinanceSection from './FinanceSection';
 import TechPlayground from './TechPlayground';
 import MinimalistPlayground from './MinimalistPlayground';
 import GlassPlayground from './GlassPlayground';
+import ProfessionalPlayground from './ProfessionalPlayground';
+import GalaxyPlayground from './GalaxyPlayground';
 
 /**
  * Theme-specific playground sections.
  * Each theme gets its own dedicated playgrounds plus shared ones.
  */
 
-const themePlaygrounds: Record<ThemeName, ('galaxy' | 'skilltree' | 'math' | 'finance' | 'tech' | 'minimalist' | 'glass')[]> = {
-  professional: ['galaxy', 'skilltree', 'math', 'finance', 'tech'],
-  galaxy: ['galaxy', 'skilltree'],
-  tech: ['tech', 'skilltree'],
+type PlaygroundKey = 'galaxy' | 'skilltree' | 'math' | 'finance' | 'tech' | 'minimalist' | 'glass' | 'arcade' | 'cosmic';
+
+const themePlaygrounds: Record<ThemeName, PlaygroundKey[]> = {
+  professional: ['arcade', 'galaxy', 'skilltree', 'math', 'finance', 'tech'],
+  galaxy: ['cosmic', 'galaxy', 'skilltree'],
+  tech: ['tech', 'skilltree', 'arcade'],
   minimalist: ['minimalist', 'skilltree'],
   math: ['math', 'skilltree'],
   stock: ['finance', 'skilltree'],
-  glass: ['glass', 'skilltree', 'galaxy'],
+  glass: ['glass', 'skilltree', 'cosmic'],
 };
 
 export default function ThemePlayground() {
@@ -28,6 +32,8 @@ export default function ThemePlayground() {
 
   return (
     <>
+      {sections.includes('arcade') && <ProfessionalPlayground />}
+      {sections.includes('cosmic') && <GalaxyPlayground />}
       {sections.includes('galaxy') && <GalaxySection />}
       {sections.includes('tech') && <TechPlayground />}
       {sections.includes('minimalist') && <MinimalistPlayground />}

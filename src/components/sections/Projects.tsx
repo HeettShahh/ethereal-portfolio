@@ -50,7 +50,7 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" ref={containerRef} className="relative z-10" style={{ height: `${(projects.length + 1) * 100}vh` }}>
+    <section id="projects" ref={containerRef} className="relative z-10" style={{ height: `${(projects.length) * 60}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="container mx-auto px-4 pt-24 pb-8 h-full flex flex-col">
           <motion.div
