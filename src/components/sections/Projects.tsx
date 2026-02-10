@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
 import { useRef } from 'react';
 import { ExternalLink, Github, Sparkles } from 'lucide-react';
 import GlassButton from '@/components/effects/GlassButton';
@@ -102,7 +103,7 @@ function ProjectCard({
   project: typeof projects[0];
   index: number;
   totalProjects: number;
-  scrollYProgress: any;
+  scrollYProgress: MotionValue<number>;
 }) {
   // Each card animates within its portion of the scroll
   const cardStart = index / totalProjects;

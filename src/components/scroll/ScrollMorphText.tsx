@@ -1,5 +1,6 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
+import { useRef, useState } from 'react';
 
 interface ScrollMorphTextProps {
   texts: string[];
@@ -8,6 +9,7 @@ interface ScrollMorphTextProps {
 
 export default function ScrollMorphText({ texts, className = '' }: ScrollMorphTextProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -18,6 +20,12 @@ export default function ScrollMorphText({ texts, className = '' }: ScrollMorphTe
   const textIndex = useTransform(scrollYProgress, (progress) => {
     const index = Math.floor(progress * texts.length);
     return Math.min(index, texts.length - 1);
+  });
+
+  // Subscribe to MotionValue changes so React re-renders.
+  useMotionValueEvent(textIndex, 'change', (latest) => {
+    const next = Math.max(0, Math.min(texts.length - 1, Math.round(latest)));
+    setActiveIndex(next);
   });
 
   return (
@@ -32,9 +40,9 @@ export default function ScrollMorphText({ texts, className = '' }: ScrollMorphTe
             className="absolute text-4xl sm:text-6xl md:text-7xl font-bold text-center text-gradient"
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{
-              opacity: textIndex.get() === index ? 1 : 0,
-              y: textIndex.get() === index ? 0 : textIndex.get() > index ? -50 : 50,
-              scale: textIndex.get() === index ? 1 : 0.9,
+              opacity: activeIndex === index ? 1 : 0,
+              y: activeIndex === index ? 0 : activeIndex > index ? -50 : 50,
+              scale: activeIndex === index ? 1 : 0.9,
             }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           >
@@ -91,7 +99,7 @@ function Word({
   end 
 }: { 
   word: string; 
-  scrollProgress: any;
+  scrollProgress: MotionValue<number>;
   start: number;
   end: number;
 }) {
@@ -132,28 +140,19 @@ export function ScrollTypewriter({
     offset: ['start 0.9', 'end 0.3'],
   });
 
-  const characterCount = useTransform(scrollYProgress, (progress) => {
-    return Math.floor(progress * text.length);
-  });
-
   return (
     <div ref={containerRef} className={`relative min-h-[50vh] ${className}`}>
       <div className="sticky top-1/2 -translate-y-1/2">
         <motion.p className="font-mono text-lg sm:text-xl text-accent">
           <motion.span>
             {text.split('').map((char, index) => (
-              <motion.span
+              <TypewriterChar
                 key={index}
-                style={{
-                  opacity: useTransform(
-                    scrollYProgress,
-                    [(index) / text.length, (index + 1) / text.length],
-                    [0, 1]
-                  ),
-                }}
-              >
-                {char}
-              </motion.span>
+                char={char}
+                index={index}
+                length={text.length}
+                scrollProgress={scrollYProgress}
+              />
             ))}
           </motion.span>
           <motion.span
@@ -164,5 +163,29 @@ export function ScrollTypewriter({
         </motion.p>
       </div>
     </div>
+  );
+}
+
+function TypewriterChar({
+  char,
+  index,
+  length,
+  scrollProgress,
+}: {
+  char: string;
+  index: number;
+  length: number;
+  scrollProgress: MotionValue<number>;
+}) {
+  const opacity = useTransform(
+    scrollProgress,
+    [index / length, (index + 1) / length],
+    [0, 1]
+  );
+
+  return (
+    <motion.span style={{ opacity }}>
+      {char}
+    </motion.span>
   );
 }

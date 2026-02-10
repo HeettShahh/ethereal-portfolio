@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { Sigma, TrendingUp, Grid3X3, Infinity } from 'lucide-react';
+import { Sigma, TrendingUp, Grid3X3, Infinity as InfinityIcon } from 'lucide-react';
 import { 
   SineWave, 
   MatrixTransform, 
@@ -13,7 +13,7 @@ const MATH_DEMOS = [
   { id: 'waves', name: 'Waves', icon: TrendingUp },
   { id: 'matrices', name: 'Matrices', icon: Grid3X3 },
   { id: 'equations', name: 'Equations', icon: Sigma },
-  { id: 'spiral', name: 'Golden Ratio', icon: Infinity },
+  { id: 'spiral', name: 'Golden Ratio', icon: InfinityIcon },
 ];
 
 export default function LivingMathSection() {

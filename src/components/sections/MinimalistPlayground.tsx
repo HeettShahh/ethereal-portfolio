@@ -1,16 +1,17 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Palette, Move, RotateCcw } from 'lucide-react';
 
 function ZenGarden() {
   const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([]);
-  let rippleId = 0;
+  const rippleIdRef = useRef(0);
 
-  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleClick = (e: ReactMouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const id = ++rippleId;
+    const id = ++rippleIdRef.current;
     setRipples(prev => [...prev.slice(-8), { x, y, id }]);
   };
 

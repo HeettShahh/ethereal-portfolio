@@ -1,5 +1,6 @@
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { useRef, useState, useCallback, useMemo } from 'react';
+import { motion } from 'framer-motion';
+import { useRef, useState, useCallback, useMemo, useEffect } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 
 interface FunctionGraphProps {
   className?: string;
@@ -26,27 +27,18 @@ export default function FunctionGraph({
   const [activeFunction, setActiveFunction] = useState(0);
   const [isAnimating, setIsAnimating] = useState(true);
   const [animationPhase, setAnimationPhase] = useState(0);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start'],
-  });
-  
-  const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const springProgress = useSpring(progress, { stiffness: 50, damping: 20 });
-  
+
   // Animation loop
-  useState(() => {
-    if (typeof window !== 'undefined') {
-      let animationFrame: number;
-      const animate = () => {
-        setAnimationPhase(prev => (prev + 0.02) % (Math.PI * 2));
-        animationFrame = requestAnimationFrame(animate);
-      };
+  useEffect(() => {
+    if (!isAnimating) return;
+    let animationFrame: number;
+    const animate = () => {
+      setAnimationPhase(prev => (prev + 0.02) % (Math.PI * 2));
       animationFrame = requestAnimationFrame(animate);
-      return () => cancelAnimationFrame(animationFrame);
-    }
-  });
+    };
+    animationFrame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [isAnimating]);
   
   const width = 400;
   const height = 200;
@@ -91,7 +83,7 @@ export default function FunctionGraph({
     return points.join(' ');
   }, [xRange, yRange, toSvgX, toSvgY]);
   
-  const handleMouseMove = (e: React.MouseEvent<SVGElement>) => {
+  const handleMouseMove = (e: ReactMouseEvent<SVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const svgX = ((e.clientX - rect.left) / rect.width) * width;
     if (svgX >= padding && svgX <= width - padding) {

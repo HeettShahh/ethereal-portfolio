@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState, useMemo, useEffect } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 
 interface GoldenSpiralProps {
   className?: string;
@@ -41,12 +42,12 @@ export default function GoldenSpiral({
   }, [scrollRotation, manualRotation, isDragging]);
   
   // Drag handlers
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handleMouseDown = (e: ReactMouseEvent<HTMLDivElement>) => {
     setIsDragging(true);
     lastMouseRef.current = { x: e.clientX, y: e.clientY };
   };
   
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (!isDragging || !lastMouseRef.current || !containerRef.current) return;
     
     const rect = containerRef.current.getBoundingClientRect();
@@ -74,8 +75,8 @@ export default function GoldenSpiral({
   // Generate Fibonacci spiral path
   const spiralPath = useMemo(() => {
     const points: string[] = [];
-    let x = size / 2;
-    let y = size / 2;
+    const x = size / 2;
+    const y = size / 2;
     let angle = 0;
     let radius = 2;
     
@@ -102,12 +103,31 @@ export default function GoldenSpiral({
     for (let i = 0; i < 10; i++) {
       rects.push({ x, y, w, h, delay: i * 0.15 });
       
-      const newSize = direction % 2 === 0 ? h : w;
+      const prevW = w;
+      const prevH = h;
       switch (direction % 4) {
-        case 0: x += w; [w, h] = [h, h / PHI]; break;
-        case 1: y += h; x += w - h; [w, h] = [h / PHI, h]; break;
-        case 2: x -= w; y += h - w; [w, h] = [w, w / PHI]; break;
-        case 3: y -= h; [w, h] = [w / PHI, w]; break;
+        case 0:
+          x += prevW;
+          w = prevH;
+          h = prevH / PHI;
+          break;
+        case 1:
+          y += prevH;
+          x += prevW - prevH;
+          w = prevH / PHI;
+          h = prevH;
+          break;
+        case 2:
+          x -= prevW;
+          y += prevH - prevW;
+          w = prevW;
+          h = prevW / PHI;
+          break;
+        case 3:
+          y -= prevH;
+          w = prevW / PHI;
+          h = prevW;
+          break;
       }
       direction++;
     }

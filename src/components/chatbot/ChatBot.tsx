@@ -107,8 +107,9 @@ export default function ChatBot() {
           }
         }
       }
-    } catch (e: any) {
-      setMessages(prev => [...prev, { role: 'assistant', content: `Sorry, I couldn't respond right now. ${e.message || 'Please try again.'}` }]);
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Please try again.';
+      setMessages(prev => [...prev, { role: 'assistant', content: `Sorry, I couldn't respond right now. ${msg}` }]);
     } finally {
       setIsLoading(false);
     }
