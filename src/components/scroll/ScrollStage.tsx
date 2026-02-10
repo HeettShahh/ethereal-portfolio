@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { ReactNode, useRef, useEffect } from 'react';
+import { ReactNode, useRef } from 'react';
 import { useScrollContext } from '@/contexts/ScrollContext';
 
 interface ScrollStageProps {
@@ -37,12 +37,33 @@ export default function ScrollStage({
     offset: ['start end', 'end start'],
   });
 
-  // Calculate transforms based on scroll progress within this section
-  const getTransformValue = (property: string) => {
-    const config = transformOnProgress.find(t => t.property === property);
-    if (!config) return property === 'scale' ? 1 : property === 'opacity' ? 1 : 0;
-    return useTransform(scrollYProgress, [0, 1], config.range);
-  };
+  // Calculate transforms based on scroll progress within this section.
+  // Hooks must be called unconditionally; fall back to identity transforms when unset.
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    transformOnProgress.find(t => t.property === 'scale')?.range ?? [1, 1]
+  );
+  const rotate = useTransform(
+    scrollYProgress,
+    [0, 1],
+    transformOnProgress.find(t => t.property === 'rotate')?.range ?? [0, 0]
+  );
+  const x = useTransform(
+    scrollYProgress,
+    [0, 1],
+    transformOnProgress.find(t => t.property === 'x')?.range ?? [0, 0]
+  );
+  const y = useTransform(
+    scrollYProgress,
+    [0, 1],
+    transformOnProgress.find(t => t.property === 'y')?.range ?? [0, 0]
+  );
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 1],
+    transformOnProgress.find(t => t.property === 'opacity')?.range ?? [1, 1]
+  );
 
   // Unlock animation variants
   const unlockVariants = {
@@ -84,6 +105,7 @@ export default function ScrollStage({
       ref={containerRef}
       id={id}
       className={`relative ${sticky ? 'min-h-[200vh]' : ''} ${className}`}
+      style={{ scale, rotate, x, y, opacity }}
       data-stage={id}
       data-active={isActive}
       data-unlocked={isUnlocked}

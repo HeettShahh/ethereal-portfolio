@@ -50,6 +50,8 @@ function StackCard({ card, index, totalCards, onRemove }: StackCardProps) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 200], [-25, 25]);
   const opacity = useTransform(x, [-200, -100, 0, 100, 200], [0, 1, 1, 1, 0]);
+  const nopeOpacity = useTransform(x, [-200, -50], [1, 0]);
+  const likeOpacity = useTransform(x, [50, 200], [0, 1]);
   
   const isTop = index === totalCards - 1;
   const scale = 1 - (totalCards - 1 - index) * 0.05;
@@ -98,13 +100,13 @@ function StackCard({ card, index, totalCards, onRemove }: StackCardProps) {
         <>
           <motion.div
             className="absolute left-4 top-4 px-3 py-1 rounded-full bg-red-500 text-white text-sm font-bold"
-            style={{ opacity: useTransform(x, [-200, -50], [1, 0]) }}
+            style={{ opacity: nopeOpacity }}
           >
             NOPE
           </motion.div>
           <motion.div
             className="absolute right-4 top-4 px-3 py-1 rounded-full bg-green-500 text-white text-sm font-bold"
-            style={{ opacity: useTransform(x, [50, 200], [0, 1]) }}
+            style={{ opacity: likeOpacity }}
           >
             LIKE
           </motion.div>

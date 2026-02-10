@@ -1,4 +1,4 @@
-import { motion, useTransform, MotionValue } from 'framer-motion';
+import { motion, useTransform } from 'framer-motion';
 import { ReactNode } from 'react';
 import { useScrollContext } from '@/contexts/ScrollContext';
 
@@ -36,17 +36,10 @@ export default function ParallaxLayer({
   const y = useTransform(scrollYProgress, [0, 1], yRange);
   const x = useTransform(scrollYProgress, [0, 1], xRange);
   
-  const rotate = rotateOnScroll 
-    ? useTransform(scrollYProgress, [0, 1], [0, rotateOnScroll])
-    : 0;
-    
-  const scale = scaleRange
-    ? useTransform(scrollYProgress, [0, 1], scaleRange)
-    : 1;
-    
-  const opacity = opacityRange
-    ? useTransform(scrollYProgress, [0, 1], opacityRange)
-    : 1;
+  // Hooks must be called unconditionally; provide default ranges when unset.
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, rotateOnScroll ?? 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], scaleRange ?? [1, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 1], opacityRange ?? [1, 1]);
 
   return (
     <motion.div
