@@ -53,6 +53,12 @@ function GravitySimulator() {
   ]);
   const [trails, setTrails] = useState<{ x: number; y: number; color: string }[][]>([[], [], []]);
   const animRef = useRef<number>();
+  const bodiesRef = useRef(bodies);
+
+  // Keep bodiesRef in sync with bodies state
+  useEffect(() => {
+    bodiesRef.current = bodies;
+  }, [bodies]);
 
   useEffect(() => {
     const G = 0.5;
@@ -74,20 +80,30 @@ function GravitySimulator() {
           }
         }
         next.forEach(b => { b.x += b.vx; b.y += b.vy; });
+        
+        // Update trails using the new body positions
+        setTrails(prevTrails => prevTrails.map((t, i) => {
+          const body = next[i];
+          if (!body) return t;
+          return [...t.slice(-40), { x: body.x, y: body.y, color: body.color }];
+        }));
+        
         return next;
       });
-      setTrails(prev => prev.map((t, i) => {
-        const body = bodies[i];
-        if (!body) return t;
-        return [...t.slice(-40), { x: body.x, y: body.y, color: body.color }];
-      }));
       animRef.current = requestAnimationFrame(step);
     };
     animRef.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animRef.current!);
-  }, [bodies]);
+    return () => {
+      if (animRef.current) {
+        cancelAnimationFrame(animRef.current);
+      }
+    };
+  }, []); // Remove bodies from dependency array to prevent infinite loop
 
   const reset = () => {
+    if (animRef.current) {
+      cancelAnimationFrame(animRef.current);
+    }
     setBodies([
       { x: 200, y: 130, vx: 0, vy: 1, mass: 20, color: '#f59e0b' },
       { x: 300, y: 130, vx: 0, vy: -1, mass: 15, color: '#3b82f6' },

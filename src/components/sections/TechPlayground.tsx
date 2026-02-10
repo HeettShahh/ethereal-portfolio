@@ -13,8 +13,10 @@ function SortVisualizer() {
   const [bars, setBars] = useState<number[]>([]);
   const [sorting, setSorting] = useState(false);
   const [activeIndices, setActiveIndices] = useState<number[]>([]);
+  const sortingRef = useRef(false);
 
   const generateBars = useCallback(() => {
+    if (sortingRef.current) return;
     setBars(Array.from({ length: 30 }, () => 10 + Math.random() * 90));
     setActiveIndices([]);
   }, []);
@@ -22,7 +24,8 @@ function SortVisualizer() {
   useEffect(() => { generateBars(); }, [generateBars]);
 
   const bubbleSort = async () => {
-    if (sorting) return;
+    if (sortingRef.current) return;
+    sortingRef.current = true;
     setSorting(true);
     const arr = [...bars];
     for (let i = 0; i < arr.length; i++) {
@@ -36,6 +39,7 @@ function SortVisualizer() {
       }
     }
     setActiveIndices([]);
+    sortingRef.current = false;
     setSorting(false);
   };
 
@@ -50,18 +54,19 @@ function SortVisualizer() {
               height: `${h}%`,
               backgroundColor: activeIndices.includes(i) ? '#f59e0b' : '#34d399',
             }}
-            layout
-            transition={{ duration: 0.05 }}
+            initial={false}
+            animate={{ height: `${h}%` }}
+            transition={{ duration: 0.1, ease: 'easeOut' }}
           />
         ))}
       </div>
       <div className="flex gap-2">
         <button onClick={bubbleSort} disabled={sorting}
-          className="px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-400 text-sm hover:bg-emerald-500/30 transition-colors disabled:opacity-50">
+          className="px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-400 text-sm hover:bg-emerald-500/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
           {sorting ? 'Sorting...' : 'Bubble Sort'}
         </button>
         <button onClick={generateBars} disabled={sorting}
-          className="px-4 py-2 rounded-lg bg-white/10 text-white/70 text-sm hover:bg-white/20 transition-colors disabled:opacity-50">
+          className="px-4 py-2 rounded-lg bg-white/10 text-white/70 text-sm hover:bg-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
           Shuffle
         </button>
       </div>

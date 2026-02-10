@@ -4,13 +4,16 @@ import { Cpu, Zap, Box, Gamepad2, Code2, Trophy } from 'lucide-react';
 
 // ─── Reaction Speed Test ───
 function ReactionTest() {
-  const [state, setState] = useState<'waiting' | 'ready' | 'done'>('waiting');
+  const [state, setState] = useState<'waiting' | 'ready' | 'done'>('done');
   const [startTime, setStartTime] = useState(0);
   const [reactionTime, setReactionTime] = useState<number | null>(null);
   const [best, setBest] = useState<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout>>();
 
   const start = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
     setState('waiting');
     setReactionTime(null);
     timerRef.current = setTimeout(() => {
@@ -25,14 +28,25 @@ function ReactionTest() {
       setReactionTime(t);
       setState('done');
       if (!best || t < best) setBest(t);
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
     } else if (state === 'waiting') {
-      clearTimeout(timerRef.current);
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
       setState('done');
       setReactionTime(-1);
     }
   };
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="space-y-4">
@@ -112,14 +126,19 @@ function MemoryGame() {
               card.flipped || card.matched ? 'bg-white/10 border-emerald-500/40' : 'bg-white/5 border-white/10 hover:bg-white/10'
             }`}
             whileTap={{ scale: 0.9 }}
-            animate={{ rotateY: card.flipped || card.matched ? 0 : 180 }}>
-            {(card.flipped || card.matched) ? card.icon : '?'}
+            initial={false}
+            animate={{ 
+              scale: card.flipped || card.matched ? 1 : 1,
+              opacity: card.matched ? 0.7 : 1
+            }}
+            transition={{ duration: 0.2 }}>
+            {(card.flipped || card.matched) ? card.icon : '❓'}
           </motion.div>
         ))}
       </div>
       <div className="flex justify-between items-center text-sm">
         <span className="text-white/50">Moves: {moves}</span>
-        {allMatched && <span className="text-emerald-400">🎉 You won in {moves} moves!</span>}
+        {allMatched && <span className="text-emerald-400 font-bold">🎉 You won in {moves} moves!</span>}
         <button onClick={initGame} className="px-3 py-1.5 rounded-lg bg-white/10 text-white/70 hover:bg-white/20 transition-colors">Reset</button>
       </div>
     </div>
@@ -132,10 +151,17 @@ function ClickSpeedTest() {
   const [timeLeft, setTimeLeft] = useState(5);
   const [active, setActive] = useState(false);
   const [result, setResult] = useState<number | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
-    if (!active || timeLeft <= 0) return;
-    const timer = setTimeout(() => {
+    if (!active || timeLeft <= 0) {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+      return;
+    }
+    
+    timerRef.current = setTimeout(() => {
       if (timeLeft <= 1) {
         setActive(false);
         setResult(clicks);
@@ -144,10 +170,18 @@ function ClickSpeedTest() {
         setTimeLeft(t => t - 1);
       }
     }, 1000);
-    return () => clearTimeout(timer);
+    
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
   }, [active, timeLeft, clicks]);
 
   const startTest = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
     setClicks(0);
     setTimeLeft(5);
     setResult(null);
