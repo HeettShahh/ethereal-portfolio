@@ -1,27 +1,27 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Code2, Palette, Rocket, Users } from 'lucide-react';
+import { Code2, Calculator, TrendingUp, Users } from 'lucide-react';
 
 const highlights = [
   {
     icon: Code2,
-    title: 'Clean Code',
-    description: 'Writing maintainable, scalable, and well-documented code is my priority.',
+    title: 'Software Development',
+    description: 'Proficient in Python, C++, Java, JavaScript, and Swift with hands-on project experience.',
   },
   {
-    icon: Palette,
-    title: 'Design Focus',
-    description: 'I believe great design is the bridge between functionality and delight.',
+    icon: Calculator,
+    title: 'Applied Mathematics',
+    description: 'Strong foundation in Calculus I–III, Linear Algebra, Differential Equations & Optimization.',
   },
   {
-    icon: Rocket,
-    title: 'Performance',
-    description: 'Optimizing for speed and efficiency without compromising quality.',
+    icon: TrendingUp,
+    title: 'Quantitative Finance',
+    description: 'Pursuing a Finance minor with interest in portfolio theory, risk management & market modeling.',
   },
   {
     icon: Users,
-    title: 'Collaboration',
-    description: 'I thrive in team environments and value clear communication.',
+    title: 'Academic Leadership',
+    description: 'Mathematics tutor for Division I student-athletes and Student Assistant in the Dean\'s Office.',
   },
 ];
 
@@ -32,48 +32,36 @@ export default function About() {
   return (
     <section id="about" className="py-24 relative z-10">
       <div ref={containerRef} className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
             About <span className="text-gradient">Me</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I'm a passionate developer with a love for creating beautiful, 
-            functional, and user-friendly applications.
+            A result-driven student with a unique convergence of algorithmic precision, financial insight, and technical expertise.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Left: Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-6"
-          >
+          <motion.div initial={{ opacity: 0, x: -30 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6, delay: 0.2 }} className="space-y-6">
             <p className="text-lg leading-relaxed">
-              With over <strong className="text-gradient">5 years</strong> of experience in 
-              web development, I specialize in building modern, responsive applications 
-              using cutting-edge technologies.
+              Pursuing dual bachelor's degrees in <strong className="text-gradient">Applied Mathematics</strong> and{' '}
+              <strong className="text-gradient">Computer Science</strong> with a minor in Finance at the University of Alabama at Birmingham.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              My journey began with a curiosity for how things work on the web, which 
-              evolved into a career focused on crafting exceptional digital experiences. 
-              I believe in the power of technology to solve real-world problems and 
-              create meaningful connections.
+              Academic strengths include Multivariable Calculus (I–III), Linear Algebra, Probability & Statistics, 
+              and programming in Python, C++, Java, and Swift. Currently maintaining a 3.46 GPA with multiple Dean's List honors.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              When I'm not coding, you'll find me exploring new design trends, 
-              contributing to open-source projects, or sharing knowledge with the 
-              developer community.
+              Currently supporting Division I student-athletes as a Mathematics Tutor with Student-Athlete Support Services (SASS) 
+              and contributing to administrative efficiency as a Student Assistant in the School of Engineering Dean's Office.
             </p>
+            <div className="flex flex-wrap gap-3">
+              {['Python', 'C++', 'Java', 'Swift', 'JavaScript', 'MATLAB', 'SQL'].map(lang => (
+                <span key={lang} className="px-3 py-1 text-xs rounded-full bg-accent/20 text-accent font-medium">{lang}</span>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Right: Highlight Cards */}
           <div className="grid grid-cols-2 gap-4">
             {highlights.map((item, index) => (
               <motion.div
