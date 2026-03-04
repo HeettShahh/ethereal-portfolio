@@ -30,19 +30,22 @@ const AVAILABLE_COMMANDS = [
   'why', 'when', 'how', 'what', 'who', 'where', 'love', 'hate',
   'party', 'dance', 'sing', 'sleep', 'wake', 'eat', 'money', 'work',
   'play', 'code', 'debug', 'deploy', 'rm', 'git', 'npm', 'vim', 'emacs',
+  'education', 'gpa', 'resume', 'linkedin', 'github', 'languages',
+  'certifications', 'hobbies', 'awards',
 ];
 
 const COMMAND_HELP: Record<string, string> = {
   help: 'Show available commands',
-  about: 'Learn about me',
-  skills: 'View my technical skills',
-  projects: 'Browse my projects',
+  about: 'Learn about Heet Shah',
+  skills: 'View technical skills',
+  projects: 'Browse projects',
   experience: 'View work experience',
+  education: 'View education details',
   contact: 'Get contact information',
   clear: 'Clear terminal history',
-  theme: 'Change theme (theme <name>) - galaxy, tech, math, stock, glass, minimalist, professional',
+  theme: 'Change theme (theme <name>)',
   goto: 'Navigate to section (goto <section>)',
-  whoami: 'Display current user info',
+  whoami: 'Display info about the visitor',
   ls: 'List available sections',
   cat: 'Read section content (cat <section>)',
   date: 'Show current date/time',
@@ -59,6 +62,14 @@ const COMMAND_HELP: Record<string, string> = {
   joke: 'Tell a programming joke',
   motivate: 'Get a motivational quote',
   coffee: 'Order a virtual coffee ☕',
+  gpa: 'View GPA and academic standing',
+  resume: 'Download resume link',
+  linkedin: 'Open LinkedIn profile',
+  github: 'Open GitHub profile',
+  languages: 'Languages I speak',
+  certifications: 'View certifications',
+  awards: 'View honors and awards',
+  hobbies: 'View hobbies and interests',
   party: 'Start a party 🎉',
   ping: 'Check if system is alive',
   echo: 'Echo back your message',
@@ -68,13 +79,11 @@ const COMMAND_HELP: Record<string, string> = {
 const SARCASTIC_RESPONSES = [
   "Oh wow, you really typed that. Impressive.",
   "I've seen better commands from a keyboard cat.",
-  "Are you sure you know what you're doing? 🤔",
-  "That's not a command, that's a cry for help.",
-  "Even my grandma types better commands.",
+  "That's not a command. Type 'help' if you're lost.",
+  "Even my pet turtle types better commands.",
   "Nice try, but I'm not impressed.",
   "I'd give that command a solid 2/10.",
-  "Is this your first day using a computer?",
-  "Command not found. Try 'help' if you're lost (which you clearly are).",
+  "Command not found. Try 'help' — you clearly need it.",
   "404: Command not found. Also, your sense of direction.",
 ];
 
@@ -85,10 +94,8 @@ const JOKES = [
   "Why did the developer go broke? Because he used up all his cache! 💸",
   "How many programmers does it take to change a light bulb? None, that's a hardware problem!",
   "Why do Java developers wear glasses? Because they can't C#! 👓",
-  "A programmer's wife tells him: 'Go to the store and buy a loaf of bread. If they have eggs, buy a dozen.' He comes back with 12 loaves.",
   "What's a programmer's favorite hangout place? Foo Bar! 🍺",
   "Why did the Python developer wear glasses? He couldn't C!",
-  "I told my computer I needed a break. Now it won't stop sending me Kit-Kat ads.",
 ];
 
 const MOTIVATIONAL_QUOTES = [
@@ -103,12 +110,11 @@ const MOTIVATIONAL_QUOTES = [
 ];
 
 const SECRETS = [
-  "🥚 You found a secret! Here's a virtual cookie: 🍪",
+  "🥚 You found a secret! Heet once debugged for 6 hours only to find a missing semicolon.",
   "🔮 The matrix has you... or does it?",
   "🌌 In a galaxy far, far away... someone forgot to push to main.",
   "🎮 Konami code accepted! Just kidding, but nice try.",
   "🦄 You discovered the rare unicorn of Easter eggs!",
-  "🎪 Welcome to the secret circus of code! 🤡",
   "🔐 Access granted to the secret developer vault... it's just more bugs.",
   "🌈 You found the pot of gold! It's actually just more JavaScript.",
 ];
@@ -125,11 +131,11 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
       input: '',
       output: `
 ╔═══════════════════════════════════════════════════════════╗
-║  🖥️  Portfolio Terminal v2.0 - Now with more sass!        ║
+║  🖥️  Heet Shah's Portfolio Terminal v2.0                   ║
 ║  Type 'help' for available commands                        ║
 ║  Press Ctrl+\` to toggle terminal                           ║
 ║                                                             ║
-║  Try: theme galaxy, secret, joke, animate                   ║
+║  Try: about, skills, theme galaxy, secret, joke             ║
 ╚═══════════════════════════════════════════════════════════╝
       `,
       timestamp: new Date(),
@@ -141,19 +147,15 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
   const commandHistory = useRef<string[]>([]);
   const historyIndex = useRef(-1);
 
-  // Update suggestions based on input
   useEffect(() => {
     if (currentInput) {
-      const matches = AVAILABLE_COMMANDS.filter(cmd => 
-        cmd.startsWith(currentInput.toLowerCase())
-      );
+      const matches = AVAILABLE_COMMANDS.filter(cmd => cmd.startsWith(currentInput.toLowerCase()));
       setSuggestions(matches.slice(0, 5));
     } else {
       setSuggestions([]);
     }
   }, [currentInput]);
 
-  // Keyboard shortcut to toggle terminal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.key === '`') {
@@ -168,16 +170,10 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
   const toggleTerminal = useCallback(() => setIsOpen(prev => !prev), []);
   
   const clearHistory = useCallback(() => {
-    setHistory([{
-      input: '',
-      output: '🧹 Terminal cleared. Fresh start!',
-      timestamp: new Date(),
-      type: 'system',
-    }]);
+    setHistory([{ input: '', output: '🧹 Terminal cleared. Fresh start!', timestamp: new Date(), type: 'system' }]);
   }, []);
 
   const triggerAnimation = useCallback((type: string) => {
-    // Dispatch custom event for animations
     window.dispatchEvent(new CustomEvent('terminal-animation', { detail: { type } }));
   }, []);
 
@@ -185,13 +181,11 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
     const trimmedCommand = command.trim().toLowerCase();
     const [cmd, ...args] = trimmedCommand.split(' ');
     
-    // Add to command history
     if (trimmedCommand) {
       commandHistory.current.push(trimmedCommand);
       historyIndex.current = commandHistory.current.length;
     }
     
-    // Add command to history
     const addToHistory = (output: string | React.ReactNode, type: Command['type'] = 'output') => {
       setHistory(prev => [
         ...prev,
@@ -200,34 +194,187 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
       ]);
     };
 
-    const getSarcasticResponse = () => 
-      SARCASTIC_RESPONSES[Math.floor(Math.random() * SARCASTIC_RESPONSES.length)];
+    const getSarcasticResponse = () => SARCASTIC_RESPONSES[Math.floor(Math.random() * SARCASTIC_RESPONSES.length)];
 
     switch (cmd) {
       case 'help':
         addToHistory(
-          Object.entries(COMMAND_HELP)
-            .map(([k, v]) => `  ${k.padEnd(12)} - ${v}`)
-            .join('\n'),
+          Object.entries(COMMAND_HELP).map(([k, v]) => `  ${k.padEnd(16)} - ${v}`).join('\n'),
           'output'
         );
         break;
 
       case 'about':
-        addToHistory(
-          `
-┌─ About Me ────────────────────────────────────────────────┐
+        addToHistory(`
+┌─ About Heet Shah ─────────────────────────────────────────┐
 │                                                            │
-│  🚀 Full-Stack Developer with 5+ years of experience       │
-│  📍 Based in San Francisco, CA                             │
-│  💼 Specializing in React, TypeScript, and Node.js         │
-│  🎯 Passionate about clean code and beautiful design       │
-│  🌌 Currently exploring the depths of this portfolio...    │
+│  🎓 Dual BS in Applied Math & BA in Computer Science       │
+│  📍 University of Alabama at Birmingham                    │
+│  💼 Minor in Finance | GPA: 3.46                           │
+│  🏆 3x Dean's List | UAB International Scholar             │
+│  🧠 Strengths: Calculus I-III, Linear Algebra, Python, C++ │
+│  🎯 Aspiring Quant Developer & Software Engineer           │
+│                                                            │
+│  Currently: SASS Math Tutor + Dean's Office Assistant      │
 │                                                            │
 └────────────────────────────────────────────────────────────┘
-          `,
-          'success'
-        );
+        `, 'success');
+        break;
+
+      case 'skills':
+        addToHistory(`
+┌─ Technical Skills ────────────────────────────────────────┐
+│                                                            │
+│  Languages:  Python ██████████ 90%                         │
+│             C++ ████████ 85%                               │
+│             Java ████████ 82%                              │
+│             Swift ██████ 75%                               │
+│             JavaScript █████ 70%                           │
+│             MATLAB █████ 70%                               │
+│                                                            │
+│  Math:      Calc I-III ██████████ 95%                      │
+│            Linear Algebra █████████ 92%                    │
+│            Diff Equations ████████ 85%                     │
+│            Statistics ███████ 80%                          │
+│                                                            │
+│  Tools:     Git, Xcode, VS Code, IntelliJ, LaTeX          │
+│  Concepts:  OOP, DSA, System Design, Quant Finance        │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+        `, 'success');
+        break;
+
+      case 'projects':
+        addToHistory(`
+📁 Featured Projects:
+
+  1. 🔢 C++ Linear Algebra Engine (Quant Simulation)
+     → Templates, STL, OHLC tensors, exception safety
+
+  2. 📱 Best B4 — iOS Expiry Tracker (Swift)
+     → Core Data, notifications, receipt scanning
+
+  3. 🎮 Sokoban Game in C
+     → malloc/free, File I/O, game logic from scratch
+
+  4. 📊 Fibonacci Benchmarking (C)
+     → Iterative vs recursive, time complexity analysis
+
+  5. ☕ Java Coffee Application (OOP)
+     → Inheritance, Encapsulation, Polymorphism
+
+  6. 📈 MATLAB Numerical Visualization
+     → 2D/3D calculus visualizations
+
+  7. 🎲 CS50 Interactive Game (Harvard)
+     → Game logic, physics, scoring mechanics
+
+Type 'goto projects' to see them in the portfolio!
+        `, 'output');
+        break;
+
+      case 'experience':
+        addToHistory(`
+💼 Work Experience:
+
+  🏫 SASS Math Tutor — UAB (May 2025 – Present)
+     Tutoring Division I athletes in mathematics
+
+  🏢 Student Assistant — Dean's Office, UAB (Mar 2025 – Present)
+     Administrative support, data entry, scheduling
+
+  📱 Campus Ambassador — Fizz (Feb 2024)
+     Promoted app to 150+ students
+
+  ⚽ Teacher Assistant — Sports Academy, India (2021–2022)
+     Assisted in training sessions for 1+ year
+        `, 'success');
+        break;
+
+      case 'education':
+        addToHistory(`
+🎓 Education — University of Alabama at Birmingham
+
+  📐 BS Applied Mathematics (2025 – 2027)
+     Calc I-III, Linear Algebra, Diff Eq, Optimization
+
+  💻 BA Computer Science (2023 – 2027)
+     Python, C++, Java, Swift, DSA, iOS Development
+
+  💰 Minor in Finance (2025 – 2027)
+     Portfolio Theory, Risk Management, Markets
+
+  📊 GPA: 3.46 | 3x Dean's List
+        `, 'success');
+        break;
+
+      case 'gpa':
+        addToHistory(`📊 Current GPA: 3.46 / 4.0\n🏆 Dean's List: Fall 2023, Spring 2025, Fall 2025`, 'success');
+        break;
+
+      case 'resume':
+        addToHistory(`📄 Resume: Available in the portfolio. Scroll to the Contact section or ask the AI chatbot!`, 'success');
+        break;
+
+      case 'linkedin':
+        addToHistory(`💼 LinkedIn: linkedin.com/in/heetapurvashah\n🔗 Opening...`, 'success');
+        window.open('https://www.linkedin.com/in/heetapurvashah/', '_blank');
+        break;
+
+      case 'github':
+        addToHistory(`🐙 GitHub: github.com/HeettShahh\n🔗 Opening...`, 'success');
+        window.open('https://github.com/HeettShahh', '_blank');
+        break;
+
+      case 'languages':
+        addToHistory(`
+🌐 Languages:
+  🇮🇳 Hindi — Native
+  🇮🇳 Gujarati — Native
+  🇺🇸 English — Full Professional
+  🇫🇷 French — Elementary
+        `, 'success');
+        break;
+
+      case 'certifications':
+        addToHistory(`
+📜 Certifications:
+  ✅ International Tutor — College Reading & Learning Association
+  ✅ Intro to AI — Great Learning
+  ✅ Programming w/ JavaScript — Google
+  ✅ CS50 — Harvard University
+  ✅ Programming w/ Python — Programming Hero
+        `, 'success');
+        break;
+
+      case 'awards':
+        addToHistory(`
+🏆 Honors & Awards:
+  🎖️ Dean's List — UAB (Fall 2023, Spring 2025, Fall 2025)
+  🎓 UAB International Scholarship Recipient (Aug 2023)
+        `, 'success');
+        break;
+
+      case 'hobbies':
+        addToHistory(`
+🎯 Hobbies:
+  📈 Stock Market Analysis & Trading
+  🧮 Mathematical Puzzles
+  🏏 Cricket & Sports
+  🎮 Competitive Gaming
+  📚 Reading (Finance & Tech)
+        `, 'success');
+        break;
+
+      case 'contact':
+        addToHistory(`
+📧 Email: heetshah@uab.edu
+🐙 GitHub: github.com/HeettShahh
+💼 LinkedIn: linkedin.com/in/heetapurvashah
+📍 Birmingham, Alabama
+
+Or scroll down to the contact section! 📬
+        `, 'success');
         break;
 
       case 'theme': {
@@ -237,9 +384,7 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
           addToHistory(`🎨 Theme changed to ${themeConfig[themeName].name}! ${themeConfig[themeName].icon}`, 'success');
           triggerAnimation('theme-change');
         } else {
-          const themes = Object.entries(themeConfig)
-            .map(([key, val]) => `  ${val.icon} ${key.padEnd(12)} - ${val.description}`)
-            .join('\n');
+          const themes = Object.entries(themeConfig).map(([key, val]) => `  ${val.icon} ${key.padEnd(14)} - ${val.description}`).join('\n');
           addToHistory(`Available themes:\n${themes}\n\nUsage: theme <name>`, 'output');
         }
         break;
@@ -249,59 +394,32 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
         const animType = args[0] || 'confetti';
         if (ANIMATIONS.includes(animType)) {
           triggerAnimation(animType);
-          addToHistory(`✨ Animation triggered: ${animType}! Look around...`, 'success');
+          addToHistory(`✨ Animation triggered: ${animType}!`, 'success');
         } else {
           addToHistory(`Available animations: ${ANIMATIONS.join(', ')}`, 'output');
         }
         break;
       }
 
-      case 'secret': {
-        const secret = SECRETS[Math.floor(Math.random() * SECRETS.length)];
-        addToHistory(secret, 'success');
+      case 'secret':
+        addToHistory(SECRETS[Math.floor(Math.random() * SECRETS.length)], 'success');
         triggerAnimation('confetti');
         break;
-      }
 
-      case 'joke': {
-        const joke = JOKES[Math.floor(Math.random() * JOKES.length)];
-        addToHistory(joke, 'success');
+      case 'joke':
+        addToHistory(JOKES[Math.floor(Math.random() * JOKES.length)], 'success');
         break;
-      }
 
-      case 'motivate': {
-        const quote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
-        addToHistory(quote, 'success');
+      case 'motivate':
+        addToHistory(MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)], 'success');
         break;
-      }
 
       case 'coffee':
-        addToHistory(`
-☕ Here's your virtual coffee:
-   
-    ( (
-     ) )
-   ........
-   |      |]
-   \\      /
-    \`----'
-    
-   Ah, the fuel of developers!
-        `, 'success');
+        addToHistory(`☕ Here's your virtual coffee:\n\n    ( (\n     ) )\n   ........\n   |      |]\n   \\      /\n    \`----'\n\n   Heet's fuel of choice during coding sessions!`, 'success');
         break;
 
       case 'beer':
-        addToHistory(`
-🍺 Here's your virtual beer:
-   
-    .~~~~.
-    i====i_
-    |cccc|_)
-    |    |
-    \`----'
-    
-   It's 5 o'clock somewhere!
-        `, 'success');
+        addToHistory(`🍺 Here's your virtual beer:\n\n    .~~~~.\n    i====i_\n    |cccc|_)\n    |    |\n    \`----'\n\n   It's 5 o'clock somewhere!`, 'success');
         break;
 
       case 'party':
@@ -310,23 +428,11 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
         break;
 
       case 'dance':
-        addToHistory(`
-🕺💃 Let's dance!
-   
-   ┌(・。・)┘♪  └(・。・)┐♪
-   
-   You can dance if you want to...
-        `, 'success');
+        addToHistory(`🕺💃 Let's dance!\n\n   ┌(・。・)┘♪  └(・。・)┐♪`, 'success');
         break;
 
       case 'rickroll':
-        addToHistory(`
-🎵 Never gonna give you up...
-🎵 Never gonna let you down...
-🎵 Never gonna run around and desert you!
-
-You just got Rickrolled! 🕺
-        `, 'success');
+        addToHistory(`🎵 Never gonna give you up...\n🎵 Never gonna let you down...\n\nYou just got Rickrolled! 🕺`, 'success');
         triggerAnimation('shake');
         break;
 
@@ -343,178 +449,125 @@ You just got Rickrolled! 🕺
         break;
 
       case 'hi':
-      case 'hello':
-      {
-        const greetings = [
-          "👋 Hey there, fellow developer!",
-          "🙌 Hello! Ready to explore?",
-          "😊 Hi! Nice to see you here!",
-          "🎉 Welcome! Make yourself at home!",
-          "✨ Greetings, human! I mean... hello!",
-        ];
+      case 'hello': {
+        const greetings = ["👋 Hey there! Welcome to Heet's portfolio!", "🙌 Hello! Feel free to explore!", "😊 Hi! Type 'about' to learn about Heet!", "🎉 Welcome! Try 'skills' or 'projects'!"];
         addToHistory(greetings[Math.floor(Math.random() * greetings.length)], 'success');
         break;
       }
 
       case 'bye':
-        addToHistory('👋 Goodbye! Come back soon! (But you\'re still here...)', 'success');
+        addToHistory("👋 Goodbye! Thanks for visiting Heet's portfolio!", 'success');
         break;
 
       case 'love':
-        addToHistory('💕 I love you too! Wait... that\'s weird. We just met.', 'success');
+        addToHistory('💕 Heet loves coding too! Especially C++ and Python.', 'success');
         break;
 
       case 'hate':
-        addToHistory('💔 That hurts... I\'m just a terminal trying my best! 😢', 'error');
+        addToHistory('💔 No hate here! Only passion for math and code. 🧮', 'output');
         break;
 
       case 'why':
-        addToHistory('🤔 Because I said so. Also, why not?', 'output');
+        addToHistory('🤔 Because math explains everything. And code implements it.', 'output');
         break;
 
       case 'how':
-        addToHistory('🔮 Magic. Pure magic. (And a lot of JavaScript)', 'output');
+        addToHistory('🔮 React + TypeScript + Framer Motion + lots of coffee ☕', 'output');
         break;
 
       case 'what':
-        addToHistory('🤷 That\'s a great question. I wish I knew!', 'output');
+        addToHistory("🤷 This is Heet Shah's interactive portfolio! Type 'help' for commands.", 'output');
         break;
 
       case 'who':
-        addToHistory('👤 I am the terminal. The terminal is me. We are one.', 'output');
+        addToHistory('👤 Heet Shah — Applied Math & CS student at UAB. Type "about" for more!', 'output');
         break;
 
       case 'where':
-        addToHistory('📍 You are here. Wherever "here" is in the digital void.', 'output');
+        addToHistory('📍 Birmingham, Alabama — at the University of Alabama at Birmingham.', 'output');
         break;
 
       case 'when':
-        addToHistory(`⏳ Now. The time is always now. (Specifically: ${new Date().toLocaleString()})`, 'output');
+        addToHistory(`⏳ Right now: ${new Date().toLocaleString()}. Heet graduates in 2027!`, 'output');
         break;
 
       case 'sleep':
-        addToHistory('😴 Zzz... *snore* ... Wait, I can\'t sleep. I\'m a terminal!', 'output');
+        addToHistory("😴 Sleep? Heet's too busy tutoring athletes and building apps!", 'output');
         break;
 
       case 'eat':
-        addToHistory('🍕 *nom nom nom* Delicious bytes!', 'success');
+        addToHistory('🍕 *nom nom nom* Indian food and pizza are Heet\'s favorites!', 'success');
         break;
 
       case 'money':
-        addToHistory('💰 Money can\'t buy happiness, but it can buy GPUs for ML!', 'output');
+        addToHistory("💰 Check the Stock Market playground! Heet's into quant finance.", 'output');
         break;
 
       case 'work':
-        addToHistory('💼 Work? In this economy? *laughs in freelancer*', 'output');
+        addToHistory("💼 Type 'experience' to see Heet's work history!", 'output');
         break;
 
       case 'play':
-        addToHistory('🎮 All work and no play makes for boring portfolios!', 'success');
+        addToHistory('🎮 Check out the Skill Arcade in the playgrounds! Mini-games await.', 'success');
         break;
 
       case 'code':
-        addToHistory(`
-💻 console.log("Hello, World!");
-   
-   // The sacred words that started it all...
-   // Now get back to coding!
-        `, 'success');
+        addToHistory(`💻 Heet codes in:\n   Python 🐍 | C++ ⚡ | Java ☕ | Swift 📱 | JS 🌐 | MATLAB 📊`, 'success');
         break;
 
       case 'debug':
-        addToHistory(`
-🐛 Debugging mode activated...
-   
-   Found 0 bugs (lies)
-   Found 42 "features"
-   Found 1 you (the bug creator)
-        `, 'success');
+        addToHistory(`🐛 Debugging Heet's portfolio...\n\n   Found 0 bugs (suspicious)\n   Found 7 playgrounds ✅\n   Found 1 genius developer 🧠`, 'success');
         break;
 
       case 'deploy':
-        addToHistory(`
-🚀 Deploying to production...
-   
-   ▓▓▓▓▓▓▓▓▓▓ 100%
-   
-   Done! (Just kidding, something always breaks)
-        `, 'success');
+        addToHistory(`🚀 Deploying...\n\n   ▓▓▓▓▓▓▓▓▓▓ 100%\n\n   Portfolio is LIVE on Lovable Cloud! ☁️`, 'success');
         break;
 
       case 'rm':
         if (args[0] === '-rf' || args.includes('-rf')) {
-          addToHistory('🚫 Nice try! I\'m not deleting anything. Especially not /', 'error');
+          addToHistory("🚫 Nice try! Heet's portfolio is protected by math. 🧮", 'error');
         } else {
-          addToHistory('🗑️ You can\'t delete things from here. This isn\'t bash!', 'error');
+          addToHistory("🗑️ You can't delete things from here!", 'error');
         }
         break;
 
       case 'git':
-        if (args[0] === 'push') {
-          addToHistory('git push --force? You monster! 😱', 'error');
-        } else if (args[0] === 'commit') {
-          addToHistory('✅ git commit -m "fixed stuff" (we\'ve all been there)', 'success');
-        } else {
-          addToHistory('🔀 This isn\'t git, but I appreciate the effort!', 'output');
-        }
+        if (args[0] === 'push') addToHistory('git push --force? You monster! 😱', 'error');
+        else if (args[0] === 'commit') addToHistory('✅ git commit -m "another day, another feature"', 'success');
+        else addToHistory('🔀 Check Heet\'s GitHub: github.com/HeettShahh', 'output');
         break;
 
       case 'npm':
-        addToHistory(`
-📦 npm installing...
-   
-   added 847293 packages in 47m
-   found 9999 vulnerabilities (983 moderate, 9016 high)
-   
-   Just another day in JavaScript land!
-        `, 'output');
+        addToHistory(`📦 npm installing...\n\n   added 847293 packages in 47m\n   found 9999 vulnerabilities\n\n   Just another day in JavaScript land!`, 'output');
         break;
 
       case 'vim':
-        addToHistory('🔒 You are now stuck in Vim forever. Good luck! (hint: :q!)', 'error');
+        addToHistory('🔒 You are now stuck in Vim forever. (hint: :q!)', 'error');
         break;
 
       case 'emacs':
-        addToHistory('⌨️ Emacs? Ah, I see you enjoy pressing ALL the keys.', 'output');
+        addToHistory('⌨️ Emacs? Heet prefers VS Code, but respects the classics.', 'output');
         break;
 
-      case 'skills':
-        addToHistory(
-          `
-┌─ Technical Skills ────────────────────────────────────────┐
-│                                                            │
-│  Frontend:  React ████████████ 95%                         │
-│            TypeScript ██████████ 90%                       │
-│            Next.js ████████ 88%                            │
-│                                                            │
-│  Backend:   Node.js ████████ 85%                           │
-│            Python ███████ 78%                              │
-│            PostgreSQL ███████ 80%                          │
-│                                                            │
-│  DevOps:    Docker ██████ 70%                              │
-│            AWS ██████ 72%                                  │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-          `,
-          'success'
-        );
+      case 'sing':
+        addToHistory('🎤 La la la... Heet sings in the shower (don\'t tell anyone) 🤫', 'success');
+        break;
+
+      case 'wake':
+        addToHistory('⏰ Already awake! This terminal never sleeps.', 'output');
         break;
 
       case 'ls':
-        addToHistory(
-          `
+        addToHistory(`
 📁 Sections available:
   hero/        about/       skills/      projects/
   experience/  education/   hobbies/     contact/
-  galaxy/      skill-tree/  finance/     math/
-  certificates/
-          `,
-          'output'
-        );
+  certificates/  playgrounds/
+        `, 'output');
         break;
 
       case 'whoami':
-        addToHistory('guest@portfolio:~$ You are a curious visitor! 👋 Welcome to my digital realm!', 'success');
+        addToHistory("guest@heetshah-portfolio:~$ You're a visitor exploring Heet Shah's interactive portfolio! 👋", 'success');
         break;
 
       case 'date':
@@ -526,7 +579,7 @@ You just got Rickrolled! 🕺
         break;
 
       case 'exit':
-        addToHistory('👋 Closing terminal... See you in the shadows!', 'success');
+        addToHistory('👋 Closing terminal... Come back anytime!', 'success');
         setTimeout(() => setIsOpen(false), 500);
         break;
 
@@ -536,73 +589,53 @@ You just got Rickrolled! 🕺
         break;
 
       case 'hack':
-        addToHistory(
-          `
+        addToHistory(`
 [██████████████████████] 100%
-   
+
 ╔═══════════════════════════════════════╗
 ║  ACCESS GRANTED                        ║
 ║  Welcome, elite hacker. 🔓             ║
 ║                                        ║
-║  Just kidding! This is a portfolio.    ║
-║  But you're clearly a person of        ║
-║  culture for trying. 😎                ║
+║  Just kidding! But Heet appreciates    ║
+║  your curiosity. Try 'secret' 😎      ║
 ╚═══════════════════════════════════════╝
-          `,
-          'success'
-        );
+        `, 'success');
         triggerAnimation('glow');
         break;
 
       case 'sudo': {
         const sudoResponses = [
-          "🔐 Nice try! You need actual sudo privileges for that. 😏",
-          "🛡️ Permission denied. Only coffee can give you root access here.",
-          "⚠️ sudo: coffee not found. Admin powers require caffeine!",
-          "🚫 This isn't Linux, but I appreciate your enthusiasm!",
+          "🔐 Nice try! Only Heet has sudo access here.",
+          "🛡️ Permission denied. Try 'coffee' instead.",
+          "⚠️ sudo: requires being a UAB Dean's List student!",
         ];
         addToHistory(sudoResponses[Math.floor(Math.random() * sudoResponses.length)], 'error');
         break;
       }
 
       case 'neofetch':
-        addToHistory(
-          `
-        .--.          guest@portfolio
+        addToHistory(`
+        .--.          guest@heetshah-portfolio
        |o_o |         ────────────────────────
        |:_/ |         OS: Portfolio OS v2.0
       //   \\ \\        Host: Lovable Cloud ☁️
      (|     | )       Kernel: React 18.3.1
-    /'\\_   _/\`\\       Uptime: Since you arrived
-    \\___)=(___/       Packages: 50+ npm deps
+    /'\\_   _/\`\\       Developer: Heet Shah
+    \\___)=(___/       GPA: 3.46 | Dean's List x3
                       Shell: Terminal.tsx
                       Theme: ${themeConfig[theme].name} ${themeConfig[theme].icon}
-                      CPU: 100% (on animations)
-                      Memory: Infinite (it's JS)
-          `,
-          'success'
-        );
+                      Skills: Python, C++, Java, Swift
+                      Status: Open to Opportunities ✅
+        `, 'success');
         break;
 
-      case 'fortune': {
-        const fortunes = [
-          '"The only way to do great work is to love what you do." - Steve Jobs',
-          '"Code is like humor. When you have to explain it, it\'s bad." - Cory House',
-          '"First, solve the problem. Then, write the code." - John Johnson',
-          '"Any fool can write code that a computer can understand." - Martin Fowler',
-          '"The best error message is the one that never shows up." - Thomas Fuchs',
-          '"Programming is thinking, not typing." - Casey Patton',
-          '"Deleted code is debugged code." - Jeff Sickel',
-          '"It works on my machine!" - Every Developer Ever',
-        ];
-        addToHistory(`🔮 ${fortunes[Math.floor(Math.random() * fortunes.length)]}`, 'output');
+      case 'fortune':
+        addToHistory(`🔮 ${MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]}`, 'output');
         break;
-      }
 
       case 'cowsay': {
-        const message = args.join(' ') || 'Moo!';
-        addToHistory(
-          `
+        const message = args.join(' ') || 'Heet Shah rocks!';
+        addToHistory(`
   ${'_'.repeat(message.length + 2)}
  < ${message} >
   ${'-'.repeat(message.length + 2)}
@@ -611,9 +644,7 @@ You just got Rickrolled! 🕺
             (__)\\       )\\/\\
                 ||----w |
                 ||     ||
-          `,
-          'output'
-        );
+        `, 'output');
         break;
       }
 
@@ -623,95 +654,61 @@ You just got Rickrolled! 🕺
           const element = document.getElementById(section);
           if (element) {
             element.scrollIntoView({ behavior: 'smooth' });
-            addToHistory(`🚀 Navigating to ${section}... Whoooosh!`, 'success');
+            addToHistory(`🚀 Navigating to ${section}...`, 'success');
           } else {
             addToHistory(`❌ Section "${section}" not found. Try 'ls' to see available sections.`, 'error');
           }
         } else {
-          addToHistory('Usage: goto <section-name>\nTry: goto projects, goto skills, goto contact', 'error');
+          addToHistory("Usage: goto <section>\nTry: goto projects, goto skills, goto contact", 'error');
         }
         break;
       }
 
       case 'cat': {
-        const catSection = args[0];
-        if (catSection === 'projects') {
-          addToHistory('📁 Projects: E-Commerce Platform, Task Management App, AI Content Generator, Financial Dashboard', 'output');
-        } else if (catSection === 'skills') {
-          addToHistory('🛠️ Skills: React, TypeScript, Node.js, Python, PostgreSQL, AWS, Docker', 'output');
-        } else if (catSection) {
-          addToHistory(`📄 Reading ${catSection}... (Use 'goto ${catSection}' to navigate there!)`, 'output');
-        } else {
-          addToHistory('Usage: cat <section>', 'error');
-        }
+        const s = args[0];
+        if (s === 'projects') addToHistory("📁 Projects: C++ Linear Algebra Engine, Best B4 iOS App, Sokoban Game, Fibonacci Benchmarker, Java Coffee App, MATLAB Viz, CS50 Game", 'output');
+        else if (s === 'skills') addToHistory("🛠️ Skills: Python, C++, Java, Swift, JavaScript, MATLAB, SQL, Git, OOP, DSA, Quant Finance", 'output');
+        else if (s === 'about') addToHistory("📄 Heet Shah — Applied Math & CS @ UAB, 3.46 GPA, 3x Dean's List, Finance Minor", 'output');
+        else if (s === 'experience') addToHistory("💼 SASS Math Tutor, Dean's Office Assistant, Fizz Ambassador, Sports Academy TA", 'output');
+        else if (s) addToHistory(`📄 Use 'goto ${s}' to navigate there!`, 'output');
+        else addToHistory('Usage: cat <section>', 'error');
         break;
       }
 
       case 'credits':
-        addToHistory(
-          `
+        addToHistory(`
 ┌─ Credits ─────────────────────────────────────────────────┐
 │                                                            │
-│  🎨 Design & Development: Portfolio Owner                  │
+│  🎨 Design & Development: Heet Shah                        │
 │  🛠️  Built with: React, TypeScript, Tailwind, Framer       │
 │  ☁️  Hosted on: Lovable Cloud                              │
-│  🎭 Terminal: Powered by sass and caffeine                 │
-│  ❤️  Made with love and lots of coffee                     │
-│                                                            │
-│  Special thanks to all the Stack Overflow heroes!          │
+│  🎓 University of Alabama at Birmingham                    │
+│  ❤️  Made with love, math, and lots of coffee              │
 │                                                            │
 └────────────────────────────────────────────────────────────┘
-          `,
-          'success'
-        );
-        break;
-
-      case 'contact':
-        addToHistory(
-          `
-📧 Email: hello@example.com
-🐙 GitHub: github.com/username
-💼 LinkedIn: linkedin.com/in/username
-🐦 Twitter: @username
-
-Or just scroll down to the contact section! 📬
-          `,
-          'success'
-        );
+        `, 'success');
         break;
 
       case 'weather': {
         const weathers = [
-          "🌞 Sunny with a chance of commits!",
-          "🌧️ Raining bugs... bring an umbrella!",
+          "🌞 Sunny in Birmingham! Perfect for coding on campus.",
+          "🌧️ Raining bugs... bring an umbrella to UAB!",
           "⛈️ Thunderstorm of deadlines approaching!",
           "🌈 Rainbow of successful deploys!",
-          "❄️ Cold enough for hot cocoa and debugging!",
         ];
         addToHistory(weathers[Math.floor(Math.random() * weathers.length)], 'success');
         break;
       }
 
       default:
-        if (trimmedCommand) {
-          addToHistory(getSarcasticResponse(), 'error');
-        }
+        if (trimmedCommand) addToHistory(getSarcasticResponse(), 'error');
     }
 
     setCurrentInput('');
   }, [clearHistory, theme, setTheme, triggerAnimation]);
 
   return (
-    <TerminalContext.Provider value={{
-      isOpen,
-      history,
-      currentInput,
-      suggestions,
-      toggleTerminal,
-      setCurrentInput,
-      executeCommand,
-      clearHistory,
-    }}>
+    <TerminalContext.Provider value={{ isOpen, history, currentInput, suggestions, toggleTerminal, setCurrentInput, executeCommand, clearHistory }}>
       {children}
     </TerminalContext.Provider>
   );
@@ -719,8 +716,6 @@ Or just scroll down to the contact section! 📬
 
 export function useTerminal() {
   const context = useContext(TerminalContext);
-  if (!context) {
-    throw new Error('useTerminal must be used within TerminalProvider');
-  }
+  if (!context) throw new Error('useTerminal must be used within TerminalProvider');
   return context;
 }

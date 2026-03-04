@@ -62,7 +62,7 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" ref={containerRef} className="relative z-10" style={{ height: `${projects.length * 60}vh` }}>
+    <section id="projects" ref={containerRef} className="relative z-10" style={{ height: `${(projects.length + 1) * 100}vh` }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="container mx-auto px-4 pt-24 pb-8 h-full flex flex-col">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-8">
@@ -70,9 +70,10 @@ export default function Projects() {
               <Sparkles className="w-4 h-4 text-accent" />
               <span className="text-sm text-muted-foreground">Showcase</span>
             </motion.div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-2">
               Featured <span className="text-gradient">Projects</span>
             </h2>
+            <p className="text-sm text-muted-foreground">Scroll down to reveal each project</p>
           </motion.div>
 
           <div className="relative flex-1 max-w-5xl mx-auto w-full">
@@ -87,15 +88,30 @@ export default function Projects() {
 }
 
 function ProjectCard({ project, index, totalProjects, scrollYProgress }: { project: typeof projects[0]; index: number; totalProjects: number; scrollYProgress: any }) {
-  const cardStart = index / totalProjects;
-  const cardEnd = (index + 1) / totalProjects;
-  const scale = useTransform(scrollYProgress, [cardStart, cardEnd - 0.05, cardEnd], [1, 1, 0.92]);
-  const y = useTransform(scrollYProgress, [cardStart, cardEnd], [0, -30]);
-  const opacity = useTransform(scrollYProgress, [cardStart, cardEnd - 0.1, cardEnd], [1, 1, 0.6]);
+  // Each card gets a scroll segment. Cards start off-screen below and slide up into the stack.
+  const segmentSize = 1 / (totalProjects + 1);
+  const entryStart = index * segmentSize;
+  const entryEnd = (index + 0.7) * segmentSize;
+  const exitStart = (totalProjects - 0.5) * segmentSize;
+  const exitEnd = (totalProjects + 1) * segmentSize;
+
+  // Card enters from bottom, stacks with slight offset
+  const stackOffset = index * 8;
+  const yPos = useTransform(scrollYProgress, [entryStart, entryEnd], [600, stackOffset]);
+  const cardOpacity = useTransform(scrollYProgress, [entryStart, entryStart + segmentSize * 0.2, exitStart, exitEnd], [0, 1, 1, 0.6]);
+  const scale = useTransform(scrollYProgress, [entryEnd, exitStart, exitEnd], [1, 1, 0.92 - index * 0.02]);
 
   return (
-    <motion.div style={{ scale, opacity, y, zIndex: totalProjects - index, top: `${index * 12}px` }} className="absolute inset-x-0">
-      <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.1 }} className="grid md:grid-cols-2 gap-6 p-6 sm:p-8 rounded-3xl glass border border-border/50 overflow-hidden group">
+    <motion.div
+      style={{
+        y: yPos,
+        opacity: cardOpacity,
+        scale,
+        zIndex: totalProjects - index,
+      }}
+      className="absolute inset-x-0 top-0"
+    >
+      <div className="grid md:grid-cols-2 gap-6 p-6 sm:p-8 rounded-3xl glass border border-border/50 overflow-hidden group">
         <div className="relative overflow-hidden rounded-2xl aspect-video">
           <motion.img src={project.image} alt={project.title} className="w-full h-full object-cover" whileHover={{ scale: 1.08 }} transition={{ duration: 0.5 }} />
           <motion.div className={`absolute inset-0 bg-gradient-to-tr ${project.gradient} opacity-20`} whileHover={{ opacity: 0.4 }} transition={{ duration: 0.3 }} />
@@ -104,9 +120,9 @@ function ProjectCard({ project, index, totalProjects, scrollYProgress }: { proje
         <div className="flex flex-col justify-center space-y-4">
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag, i) => (
-              <motion.span key={tag} initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 + i * 0.05 }} className="text-xs px-3 py-1 rounded-full bg-accent/20 text-accent font-medium">
+              <span key={tag} className="text-xs px-3 py-1 rounded-full bg-accent/20 text-accent font-medium">
                 {tag}
-              </motion.span>
+              </span>
             ))}
           </div>
           <h3 className="text-2xl font-bold group-hover:text-gradient transition-colors duration-300">{project.title}</h3>
@@ -118,7 +134,7 @@ function ProjectCard({ project, index, totalProjects, scrollYProgress }: { proje
             </GlassButton>
           </div>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

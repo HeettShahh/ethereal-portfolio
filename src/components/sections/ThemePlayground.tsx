@@ -8,22 +8,19 @@ import MinimalistPlayground from './MinimalistPlayground';
 import GlassPlayground from './GlassPlayground';
 import ProfessionalPlayground from './ProfessionalPlayground';
 import GalaxyPlayground from './GalaxyPlayground';
+import MathPlayground from './MathPlayground';
+import StockPlayground from './StockPlayground';
 
-/**
- * Theme-specific playground sections.
- * Each theme gets its own dedicated playgrounds plus shared ones.
- */
-
-type PlaygroundKey = 'galaxy' | 'skilltree' | 'math' | 'finance' | 'tech' | 'minimalist' | 'glass' | 'arcade' | 'cosmic';
+type PlaygroundKey = 'galaxy' | 'skilltree' | 'math' | 'finance' | 'tech' | 'minimalist' | 'glass' | 'arcade' | 'cosmic' | 'mathlab' | 'stocklab';
 
 const themePlaygrounds: Record<ThemeName, PlaygroundKey[]> = {
-  professional: ['arcade', 'galaxy', 'skilltree', 'math', 'finance', 'tech'],
-  galaxy: ['cosmic', 'galaxy', 'skilltree'],
-  tech: ['tech', 'skilltree', 'arcade'],
-  minimalist: ['minimalist', 'skilltree'],
-  math: ['math', 'skilltree'],
-  stock: ['finance', 'skilltree'],
-  glass: ['glass', 'skilltree', 'cosmic'],
+  professional: ['arcade', 'galaxy', 'skilltree', 'math', 'finance', 'tech', 'mathlab', 'stocklab'],
+  galaxy: ['cosmic', 'galaxy', 'skilltree', 'mathlab'],
+  tech: ['tech', 'skilltree', 'arcade', 'mathlab'],
+  minimalist: ['minimalist', 'skilltree', 'mathlab'],
+  math: ['math', 'mathlab', 'skilltree', 'galaxy'],
+  stock: ['finance', 'stocklab', 'skilltree', 'tech'],
+  glass: ['glass', 'skilltree', 'cosmic', 'mathlab'],
 };
 
 export default function ThemePlayground() {
@@ -40,7 +37,9 @@ export default function ThemePlayground() {
       {sections.includes('glass') && <GlassPlayground />}
       {sections.includes('skilltree') && <SkillTreeSection />}
       {sections.includes('math') && <LivingMathSection />}
+      {sections.includes('mathlab') && <MathPlayground />}
       {sections.includes('finance') && <FinanceSection />}
+      {sections.includes('stocklab') && <StockPlayground />}
     </>
   );
 }
