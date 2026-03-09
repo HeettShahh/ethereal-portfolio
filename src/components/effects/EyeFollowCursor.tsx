@@ -7,27 +7,24 @@ interface EyeFollowCursorProps {
   size?: number;
 }
 
-export default function EyeFollowCursor({ className, size = 80 }: EyeFollowCursorProps) {
+export default function EyeFollowCursor({ className, size = 24 }: EyeFollowCursorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const springConfig = { stiffness: 150, damping: 15 };
+  const springConfig = { stiffness: 200, damping: 20 };
   const springX = useSpring(mouseX, springConfig);
   const springY = useSpring(mouseY, springConfig);
 
-  // Transform mouse position to pupil movement (limited range)
-  const pupilX = useTransform(springX, [-400, 400], [-size * 0.15, size * 0.15]);
-  const pupilY = useTransform(springY, [-400, 400], [-size * 0.15, size * 0.15]);
+  const pupilX = useTransform(springX, [-600, 600], [-size * 0.18, size * 0.18]);
+  const pupilY = useTransform(springY, [-600, 600], [-size * 0.18, size * 0.18]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
-      
       const rect = containerRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      
       mouseX.set(e.clientX - centerX);
       mouseY.set(e.clientY - centerY);
     };
@@ -37,90 +34,93 @@ export default function EyeFollowCursor({ className, size = 80 }: EyeFollowCurso
   }, [mouseX, mouseY]);
 
   return (
-    <div
-      ref={containerRef}
-      className={cn('flex gap-4', className)}
-    >
-      {/* Left Eye */}
+    <div ref={containerRef} className={cn('flex items-center gap-3', className)}>
       <Eye size={size} pupilX={pupilX} pupilY={pupilY} />
-      {/* Right Eye */}
       <Eye size={size} pupilX={pupilX} pupilY={pupilY} />
     </div>
   );
 }
 
-function Eye({
-  size,
-  pupilX,
-  pupilY,
-}: {
-  size: number;
-  pupilX: any;
-  pupilY: any;
-}) {
+function Eye({ size, pupilX, pupilY }: { size: number; pupilX: any; pupilY: any }) {
+  const irisSize = size * 0.5;
+  const pupilSize = size * 0.26;
+  const highlightSize = size * 0.1;
+
   return (
     <motion.div
-      className="relative rounded-full bg-white shadow-lg"
+      className="relative rounded-full overflow-hidden"
       style={{ width: size, height: size }}
-      animate={{
-        boxShadow: [
-          '0 0 20px rgba(255,255,255,0.3)',
-          '0 0 40px rgba(255,255,255,0.5)',
-          '0 0 20px rgba(255,255,255,0.3)',
-        ],
-      }}
-      transition={{ duration: 2, repeat: Infinity }}
     >
+      {/* Outer shell — futuristic ring */}
+      <div
+        className="absolute inset-0 rounded-full border border-accent/40"
+        style={{
+          background: `radial-gradient(circle at 40% 35%, hsl(var(--accent) / 0.08), transparent 60%), 
+                       radial-gradient(circle, hsl(var(--background) / 0.9) 0%, hsl(var(--muted) / 0.5) 100%)`,
+          boxShadow: `0 0 ${size * 0.3}px hsl(var(--accent) / 0.15), inset 0 0 ${size * 0.15}px hsl(var(--accent) / 0.05)`,
+        }}
+      />
+
+      {/* Tech ring detail */}
+      <motion.div
+        className="absolute inset-[2px] rounded-full border border-accent/20"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+        style={{
+          borderStyle: 'dashed',
+          borderWidth: '0.5px',
+        }}
+      />
+
       {/* Iris */}
       <motion.div
-        className="absolute rounded-full bg-gradient-to-br from-sky-400 to-violet-600"
+        className="absolute rounded-full"
         style={{
-          width: size * 0.5,
-          height: size * 0.5,
+          width: irisSize,
+          height: irisSize,
           left: '50%',
           top: '50%',
           x: pupilX,
           y: pupilY,
-          marginLeft: -(size * 0.25),
-          marginTop: -(size * 0.25),
+          marginLeft: -(irisSize / 2),
+          marginTop: -(irisSize / 2),
+          background: `radial-gradient(circle at 35% 35%, hsl(var(--accent)), hsl(var(--accent) / 0.6) 60%, hsl(var(--accent) / 0.3))`,
+          boxShadow: `0 0 ${size * 0.2}px hsl(var(--accent) / 0.4)`,
         }}
       >
         {/* Pupil */}
-        <motion.div
-          className="absolute rounded-full bg-black"
+        <div
+          className="absolute rounded-full"
           style={{
-            width: size * 0.25,
-            height: size * 0.25,
+            width: pupilSize,
+            height: pupilSize,
             left: '50%',
             top: '50%',
-            marginLeft: -(size * 0.125),
-            marginTop: -(size * 0.125),
+            marginLeft: -(pupilSize / 2),
+            marginTop: -(pupilSize / 2),
+            background: 'radial-gradient(circle, hsl(0 0% 5%), hsl(0 0% 15%))',
           }}
         >
           {/* Highlight */}
           <div
-            className="absolute rounded-full bg-white"
+            className="absolute rounded-full"
             style={{
-              width: size * 0.08,
-              height: size * 0.08,
-              left: '25%',
-              top: '25%',
+              width: highlightSize,
+              height: highlightSize,
+              left: '22%',
+              top: '20%',
+              background: 'hsl(0 0% 100% / 0.85)',
             }}
           />
-        </motion.div>
+        </div>
       </motion.div>
 
-      {/* Eyelid blink animation */}
+      {/* Blink */}
       <motion.div
         className="absolute inset-0 rounded-full bg-background origin-top"
         initial={{ scaleY: 0 }}
         animate={{ scaleY: [0, 1, 0] }}
-        transition={{
-          duration: 0.2,
-          repeat: Infinity,
-          repeatDelay: 4,
-          times: [0, 0.5, 1],
-        }}
+        transition={{ duration: 0.15, repeat: Infinity, repeatDelay: 5, times: [0, 0.5, 1] }}
       />
     </motion.div>
   );
