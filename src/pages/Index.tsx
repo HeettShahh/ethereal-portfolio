@@ -33,6 +33,7 @@ const Index = () => {
             {/* Navigation */}
             <Navbar />
             <ScrollProgressIndicator />
+            <SectionNav />
             
             {/* Terminal & ChatBot */}
             <Terminal />
