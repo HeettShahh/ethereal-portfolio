@@ -3,7 +3,6 @@ import { ScrollProvider } from '@/contexts/ScrollContext';
 import { TerminalProvider } from '@/contexts/TerminalContext';
 import AnimatedBackground from '@/components/backgrounds/AnimatedBackground';
 import GravityParticles from '@/components/effects/GravityParticles';
-import EyeFollowCursor from '@/components/effects/EyeFollowCursor';
 import Navbar from '@/components/navigation/Navbar';
 import SectionNav from '@/components/navigation/SectionNav';
 import { ScrollProgressIndicator } from '@/components/scroll';
