@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, Menu, X, ChevronDown } from 'lucide-react';
 import { useTheme, themeConfig, ThemeName } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
+import EyeFollowCursor from '@/components/effects/EyeFollowCursor';
 
 const navItems = [
   { name: 'About', href: '#about' },
