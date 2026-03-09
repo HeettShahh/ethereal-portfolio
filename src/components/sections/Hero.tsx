@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { ParallaxFloat } from '@/components/scroll';
 import { RollingText } from '@/components/effects/TypewriterText';
 import GlassButton from '@/components/effects/GlassButton';
-import EyeFollowCursor from '@/components/effects/EyeFollowCursor';
 
 const heroText = "Applied Mathematics, CS & Finance";
 const words = heroText.split(' ');
@@ -68,9 +67,6 @@ export default function Hero() {
       ))}
 
       <motion.div style={{ y, opacity, scale }} className="container mx-auto px-4 text-center relative z-10">
-        <motion.div className="flex justify-center mb-6" initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.5, duration: 0.5 }}>
-          <EyeFollowCursor size={28} />
-        </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-accent/30 mb-4">
           <Gamepad2 className="w-4 h-4 text-accent" />
