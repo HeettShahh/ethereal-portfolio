@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { ParallaxFloat } from '@/components/scroll';
 import { RollingText } from '@/components/effects/TypewriterText';
 import GlassButton from '@/components/effects/GlassButton';
-import EyeFollowCursor from '@/components/effects/EyeFollowCursor';
 
 const heroText = "Applied Mathematics, CS & Finance";
 const words = heroText.split(' ');
