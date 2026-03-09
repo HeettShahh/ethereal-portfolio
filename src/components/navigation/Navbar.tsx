@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, Menu, X, ChevronDown } from 'lucide-react';
 import { useTheme, themeConfig, ThemeName } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
+import EyeFollowCursor from '@/components/effects/EyeFollowCursor';
 
 const navItems = [
   { name: 'About', href: '#about' },
@@ -30,15 +31,18 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <motion.a
-            href="#"
-            className="text-xl font-bold text-gradient"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Portfolio
-          </motion.a>
+          {/* Logo + Eyes */}
+          <div className="flex items-center gap-3">
+            <motion.a
+              href="#"
+              className="text-xl font-bold text-gradient"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Portfolio
+            </motion.a>
+            <EyeFollowCursor size={18} />
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
