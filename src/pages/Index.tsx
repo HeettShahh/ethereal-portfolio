@@ -31,10 +31,8 @@ const Index = () => {
             <GravityParticles />
             
             {/* Fixed Eyes - always visible */}
-            <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
-              <EyeFollowCursor size={22} />
-            </div>
             
+
             {/* Navigation */}
             <Navbar />
             <ScrollProgressIndicator />
