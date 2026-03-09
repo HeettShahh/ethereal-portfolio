@@ -4,7 +4,6 @@ import { TerminalProvider } from '@/contexts/TerminalContext';
 import AnimatedBackground from '@/components/backgrounds/AnimatedBackground';
 import GravityParticles from '@/components/effects/GravityParticles';
 import Navbar from '@/components/navigation/Navbar';
-import SectionNav from '@/components/navigation/SectionNav';
 import { ScrollProgressIndicator } from '@/components/scroll';
 import { Terminal } from '@/components/terminal';
 import ChatBot from '@/components/chatbot/ChatBot';
