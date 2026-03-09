@@ -17,8 +17,8 @@ export default function EyeFollowCursor({ className, size = 80 }: EyeFollowCurso
   const springY = useSpring(mouseY, springConfig);
 
   // Transform mouse position to pupil movement (limited range)
-  const pupilX = useTransform(springX, [-200, 200], [-8, 8]);
-  const pupilY = useTransform(springY, [-200, 200], [-8, 8]);
+  const pupilX = useTransform(springX, [-400, 400], [-size * 0.15, size * 0.15]);
+  const pupilY = useTransform(springY, [-400, 400], [-size * 0.15, size * 0.15]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
