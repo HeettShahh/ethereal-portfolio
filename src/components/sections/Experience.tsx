@@ -5,6 +5,38 @@ import { MotionLayer } from '@/components/effects/MotionLayers';
 
 const experiences = [
   {
+    title: 'Junior Full Stack Engineer',
+    company: 'Y Stem and Chess',
+    location: 'Remote',
+    period: 'May 2026 – Present',
+    description: 'Building and maintaining mission-critical features for an online chess education platform serving thousands of active users globally.',
+    achievements: [
+      'Cut median page load 30% (800ms → 560ms) by killing N+1 queries with MongoDB aggregation pipelines and content caching',
+      'Designed Domain-Driven microservices for users, course content, lesson progression, and analytics with hardened REST APIs',
+      'Shipped Socket.io real-time notifications (lesson assignments, peer challenges, achievements) with reconnection + error recovery',
+      'Maintain 90%+ test coverage (Jest, Supertest) and CI/CD via GitHub Actions; review code and mentor junior devs',
+      'Contributed 5+ PRs to the open-source tutoring ecosystem; author API docs, schema references, and ADRs',
+      'Stack: React 18, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Firebase, Socket.io, Docker, AWS EC2, Redis',
+    ],
+    gradient: 'from-indigo-500 to-violet-500',
+  },
+  {
+    title: 'Data Analytics & Research Intern',
+    company: 'The International Sibling Society (ISS)',
+    location: 'Remote',
+    period: 'May 2026 – Present',
+    description: 'Owning the analytics pipeline for an international platform across 190+ countries and 50,000+ users, tracking 15+ KPIs end to end.',
+    achievements: [
+      'Architected a four-module data collection system with GA4 custom events and SQL ETL consolidating web, mobile, and API logs',
+      'Found East Africa users engage 45% more with key features, driving localized feature and onboarding recommendations',
+      'Built Tableau + Looker Studio dashboards for 20+ stakeholders with daily refresh and anomaly alerts',
+      'Surveyed 2,000+ users (NPS 62) and ran 15+ interviews plus regional focus groups synthesized into product recs',
+      'Ensured GDPR / CCPA / PDPA compliance with anonymization, audit logging, and access controls',
+      'Ran A/B tests at 80% statistical power using t-tests and chi-square analysis',
+    ],
+    gradient: 'from-sky-500 to-cyan-500',
+  },
+  {
     title: 'Mathematics Tutor (SASS)',
     company: 'University of Alabama at Birmingham',
     location: 'Birmingham, AL',
