@@ -317,8 +317,8 @@ Type 'goto projects' to see them in the portfolio!
         break;
 
       case 'linkedin':
-        addToHistory(`💼 LinkedIn: linkedin.com/in/heetapurvashah\n🔗 Opening...`, 'success');
-        window.open('https://www.linkedin.com/in/heetapurvashah/', '_blank');
+        addToHistory(`💼 LinkedIn: linkedin.com/in/heetshahh\n🔗 Opening...`, 'success');
+        window.open('https://www.linkedin.com/in/heetshahh/', '_blank');
         break;
 
       case 'github':
@@ -370,7 +370,7 @@ Type 'goto projects' to see them in the portfolio!
         addToHistory(`
 📧 Email: heetshah@uab.edu
 🐙 GitHub: github.com/HeettShahh
-💼 LinkedIn: linkedin.com/in/heetapurvashah
+💼 LinkedIn: linkedin.com/in/heetshahh
 📍 Birmingham, Alabama
 
 Or scroll down to the contact section! 📬
