@@ -15,7 +15,7 @@ const contactInfo = [
 
 const socials = [
   { icon: Github, label: 'GitHub', href: 'https://github.com/HeettShahh' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/heetapurvashah/' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/heetshahh/' },
 ];
 
 export default function Contact() {
