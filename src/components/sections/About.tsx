@@ -5,8 +5,8 @@ import { Code2, Calculator, TrendingUp, Users } from 'lucide-react';
 const highlights = [
   {
     icon: Code2,
-    title: 'Software Development',
-    description: 'Proficient in Python, C++, Java, JavaScript, and Swift with hands-on project experience.',
+    title: 'Full Stack Engineering',
+    description: 'React 18 + TypeScript front ends on Node/Express, FastAPI, MongoDB, PostgreSQL and Firebase, shipped with Docker and CI/CD.',
   },
   {
     icon: Calculator,
@@ -15,15 +15,16 @@ const highlights = [
   },
   {
     icon: TrendingUp,
-    title: 'Quantitative Finance',
-    description: 'Pursuing a Finance minor with interest in portfolio theory, risk management & market modeling.',
+    title: 'Data, Analytics & Finance',
+    description: 'GA4 + SQL ETL pipelines, Tableau dashboards, A/B testing, plus a Finance minor in portfolio theory and risk.',
   },
   {
     icon: Users,
-    title: 'Academic Leadership',
-    description: 'Mathematics tutor for Division I student-athletes and Student Assistant in the Dean\'s Office.',
+    title: 'Teaching & Leadership',
+    description: 'Mathematics tutor for Division I student-athletes, Dean\'s Office assistant, and mentor to junior developers.',
   },
 ];
+
 
 export default function About() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -48,18 +49,22 @@ export default function About() {
               <strong className="text-gradient">Computer Science</strong> with a minor in Finance at the University of Alabama at Birmingham.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Academic strengths include Multivariable Calculus (I–III), Linear Algebra, Probability & Statistics, 
-              and programming in Python, C++, Java, and Swift. Currently maintaining a 3.46 GPA with multiple Dean's List honors.
+              Academic strengths include Multivariable Calculus (I–III), Linear Algebra, Probability & Statistics,
+              and engineering in Python, TypeScript, C++, and Swift. Currently maintaining a 3.46 GPA with multiple Dean's List honors.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Currently supporting Division I student-athletes as a Mathematics Tutor with Student-Athlete Support Services (SASS) 
-              and contributing to administrative efficiency as a Student Assistant in the School of Engineering Dean's Office.
+              Currently a <strong className="text-accent">Junior Full Stack Engineer at Y Stem and Chess</strong>, building
+              domain-driven microservices and Socket.io realtime features for a chess education platform, and a{' '}
+              <strong className="text-accent">Data Analytics & Research Intern at The International Sibling Society</strong>,
+              owning analytics across 190+ countries and 50,000+ users. Also tutoring Division I student-athletes through SASS
+              and supporting the School of Engineering Dean's Office.
             </p>
             <div className="flex flex-wrap gap-3">
-              {['Python', 'C++', 'Java', 'Swift', 'JavaScript', 'MATLAB', 'SQL'].map(lang => (
+              {['TypeScript', 'React 18', 'Node.js', 'Python', 'FastAPI', 'MongoDB', 'PostgreSQL', 'Firebase', 'Docker', 'C++', 'Swift', 'SQL'].map(lang => (
                 <span key={lang} className="px-3 py-1 text-xs rounded-full bg-accent/20 text-accent font-medium">{lang}</span>
               ))}
             </div>
+
           </motion.div>
 
           <div className="grid grid-cols-2 gap-4">
