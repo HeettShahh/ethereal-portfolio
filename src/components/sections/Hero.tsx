@@ -10,13 +10,15 @@ const heroText = "Applied Mathematics, CS & Finance";
 const words = heroText.split(' ');
 
 const roles = [
+  'Junior Full Stack Engineer',
+  'Data Analytics & Research Intern',
   'Applied Mathematics Student',
   'Computer Science Student',
   'Finance Minor',
   'Academic Tutor',
   'Aspiring Quant Developer',
-  'Problem Solver',
 ];
+
 
 const shapes = [
   { type: 'circle', size: 80, x: '10%', y: '20%', color: 'accent' },

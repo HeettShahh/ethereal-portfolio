@@ -526,7 +526,7 @@ Or scroll down to the contact section! 📬
         break;
 
       case 'code':
-        addToHistory(`💻 Heet codes in:\n   Python 🐍 | C++ ⚡ | Java ☕ | Swift 📱 | JS 🌐 | MATLAB 📊`, 'success');
+        addToHistory(`💻 Heet codes in:\n   Python 🐍 | TypeScript 🌐 | C++ ⚡ | C 🔧 | Swift 📱 | SQL 🗄️ | MATLAB 📊\n   Stack: React 18, Node/Express, FastAPI, Firebase, Socket.io, Docker`, 'success');
         break;
 
       case 'debug':
