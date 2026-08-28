@@ -102,8 +102,10 @@ export default function Hero() {
         </motion.div>
 
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1 }} className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-          Pursuing dual degrees in Applied Mathematics & Computer Science with a Finance minor at UAB. 
-          Passionate about quantitative analysis, software development, and building scalable solutions.
+          Junior Full Stack Engineer and Data Analytics Intern pursuing dual degrees in Applied Mathematics &
+          Computer Science with a Finance minor at UAB — building realtime platforms, drone-based computer vision,
+          and analytics pipelines that scale.
+
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 1.2 }} className="flex flex-col sm:flex-row items-center justify-center gap-4">
