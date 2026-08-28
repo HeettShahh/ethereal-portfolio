@@ -212,10 +212,12 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
 │  📍 University of Alabama at Birmingham                    │
 │  💼 Minor in Finance | GPA: 3.46                           │
 │  🏆 3x Dean's List | UAB International Scholar             │
-│  🧠 Strengths: Calculus I-III, Linear Algebra, Python, C++ │
-│  🎯 Aspiring Quant Developer & Software Engineer           │
+│  🧠 Full stack + data: React, Node, FastAPI, MongoDB       │
+│  🎯 Software Engineer & Quant-minded Builder               │
 │                                                            │
-│  Currently: SASS Math Tutor + Dean's Office Assistant      │
+│  Currently: Jr Full Stack Engineer @ Y Stem and Chess      │
+│             Data Analytics & Research Intern @ ISS         │
+│             SASS Math Tutor + Dean's Office Assistant      │
 │                                                            │
 └────────────────────────────────────────────────────────────┘
         `, 'success');
@@ -226,19 +228,24 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
 ┌─ Technical Skills ────────────────────────────────────────┐
 │                                                            │
 │  Languages:  Python ██████████ 90%                         │
-│             C++ ████████ 85%                               │
-│             Java ████████ 82%                              │
-│             Swift ██████ 75%                               │
-│             JavaScript █████ 70%                           │
-│             MATLAB █████ 70%                               │
+│             TypeScript █████████ 88%                       │
+│             C++ ████████ 85%  |  SQL ████████ 85%          │
+│             C ████████ 80%  |  Swift ███████ 74%           │
 │                                                            │
-│  Math:      Calc I-III ██████████ 95%                      │
-│            Linear Algebra █████████ 92%                    │
-│            Diff Equations ████████ 85%                     │
-│            Statistics ███████ 80%                          │
+│  Frontend:  React 18 ██████████ 90%                        │
+│            Tailwind + shadcn █████████ 88%                 │
+│            Framer Motion ████████ 82%                      │
 │                                                            │
-│  Tools:     Git, Xcode, VS Code, IntelliJ, LaTeX          │
-│  Concepts:  OOP, DSA, System Design, Quant Finance        │
+│  Backend:   Node/Express █████████ 88%                     │
+│            FastAPI ████████ 84%                            │
+│            Socket.io █████████ 85%                         │
+│            Microservices (DDD) ████████ 82%                │
+│                                                            │
+│  Data:      PostgreSQL 85% | MongoDB 84% | Firestore 86%   │
+│  Cloud:     Firebase 88% | Docker 78% | AWS 72% | CI/CD    │
+│  ML/CV:     YOLOv8 85% | OpenCV 80% | PyTorch 74%          │
+│  Analytics: Tableau 86% | GA4 85% | A/B Testing 84%        │
+│  Math:      Calc I-III 95% | Linear Algebra 92% | Stats    │
 │                                                            │
 └────────────────────────────────────────────────────────────┘
         `, 'success');
@@ -248,26 +255,26 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
         addToHistory(`
 📁 Featured Projects:
 
-  1. 🔢 C++ Linear Algebra Engine (Quant Simulation)
+  1. 🚦 Anthem AI — Drone-Based Traffic Monitoring
+     → YOLOv8 + OpenCV detection, FastAPI backend, live dashboard
+
+  2. 📦 Portal — Full-Stack Logistics Marketplace
+     → Socket.io matching engine, Firebase infra, React 18 + TS
+
+  3. 💬 Chat-Native Local Logistics Platform
+     → iMessage-first ordering & dispatch venture (in development)
+
+  4. 🔢 C++ Tensor & Matrix Library (Quant Simulation)
      → Templates, STL, OHLC tensors, exception safety
 
-  2. 📱 Best B4 — iOS Expiry Tracker (Swift)
+  5. 📱 Best B4 — iOS Expiry Tracker (Swift)
      → Core Data, notifications, receipt scanning
 
-  3. 🎮 Sokoban Game in C
-     → malloc/free, File I/O, game logic from scratch
+  6. 🎮 Sokoban Game in C  |  🤖 Student Info AI
+     → Systems programming + AI-assisted academic assistant
 
-  4. 📊 Fibonacci Benchmarking (C)
-     → Iterative vs recursive, time complexity analysis
-
-  5. ☕ Java Coffee Application (OOP)
-     → Inheritance, Encapsulation, Polymorphism
-
-  6. 📈 MATLAB Numerical Visualization
-     → 2D/3D calculus visualizations
-
-  7. 🎲 CS50 Interactive Game (Harvard)
-     → Game logic, physics, scoring mechanics
+  7. 🌐 Networking, Probability & Academic C++ OOP repos
+     → Coursework engineering portfolio on GitHub
 
 Type 'goto projects' to see them in the portfolio!
         `, 'output');
@@ -277,19 +284,26 @@ Type 'goto projects' to see them in the portfolio!
         addToHistory(`
 💼 Work Experience:
 
-  🏫 SASS Math Tutor — UAB (May 2025 – Present)
-     Tutoring Division I athletes in mathematics
+  ♟️ Junior Full Stack Engineer — Y Stem and Chess (May 2026 – Present)
+     Cut page load 30%, DDD microservices, Socket.io realtime, 90%+ tests
 
-  🏢 Student Assistant — Dean's Office, UAB (Mar 2025 – Present)
-     Administrative support, data entry, scheduling
+  📊 Data Analytics & Research Intern — ISS (May 2026 – Present)
+     190+ countries, 50k+ users, GA4 + SQL ETL, Tableau/Looker dashboards
+
+  🏫 SASS Math Tutor — UAB (Aug 2025 – Present)
+     Tutoring Division I athletes in Calculus I/II & Algebra (CRLA certified)
+
+  🏢 Student Assistant — Dean's Office, UAB (Apr 2025 – Present)
+     Administrative support, Excel analysis, 20+ daily appointments
 
   📱 Campus Ambassador — Fizz (Feb 2024)
      Promoted app to 150+ students
 
-  ⚽ Teacher Assistant — Sports Academy, India (2021–2022)
-     Assisted in training sessions for 1+ year
+  ⚽ Teacher Assistant — H.B.K Sports Academy, India (2021–2022)
+     Assisted 3+ weekly sessions for 30+ students per class
         `, 'success');
         break;
+
 
       case 'education':
         addToHistory(`
