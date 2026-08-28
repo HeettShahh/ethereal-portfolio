@@ -474,7 +474,7 @@ Or scroll down to the contact section! 📬
         break;
 
       case 'love':
-        addToHistory('💕 Heet loves coding too! Especially C++ and Python.', 'success');
+        addToHistory('💕 Heet loves coding too! Especially TypeScript, Python, and C++.', 'success');
         break;
 
       case 'hate':
@@ -494,7 +494,7 @@ Or scroll down to the contact section! 📬
         break;
 
       case 'who':
-        addToHistory('👤 Heet Shah — Applied Math & CS student at UAB. Type "about" for more!', 'output');
+        addToHistory('👤 Heet Shah — Applied Math & CS @ UAB, Junior Full Stack Engineer & Data Analytics Intern. Type "about" for more!', 'output');
         break;
 
       case 'where':
@@ -506,7 +506,7 @@ Or scroll down to the contact section! 📬
         break;
 
       case 'sleep':
-        addToHistory("😴 Sleep? Heet's too busy tutoring athletes and building apps!", 'output');
+        addToHistory("😴 Sleep? Heet's shipping microservices, drone CV pipelines, and tutoring athletes.", 'output');
         break;
 
       case 'eat':
@@ -518,7 +518,7 @@ Or scroll down to the contact section! 📬
         break;
 
       case 'work':
-        addToHistory("💼 Type 'experience' to see Heet's work history!", 'output');
+        addToHistory("💼 Full Stack Engineer @ Y Stem and Chess + Data Analytics Intern @ ISS. Type 'experience' for details!", 'output');
         break;
 
       case 'play':
@@ -638,7 +638,7 @@ Or scroll down to the contact section! 📬
     \\___)=(___/       GPA: 3.46 | Dean's List x3
                       Shell: Terminal.tsx
                       Theme: ${themeConfig[theme].name} ${themeConfig[theme].icon}
-                      Skills: Python, C++, Java, Swift
+                      Skills: Python, TS, C++, React, FastAPI
                       Status: Open to Opportunities ✅
         `, 'success');
         break;
@@ -680,10 +680,10 @@ Or scroll down to the contact section! 📬
 
       case 'cat': {
         const s = args[0];
-        if (s === 'projects') addToHistory("📁 Projects: C++ Linear Algebra Engine, Best B4 iOS App, Sokoban Game, Fibonacci Benchmarker, Java Coffee App, MATLAB Viz, CS50 Game", 'output');
-        else if (s === 'skills') addToHistory("🛠️ Skills: Python, C++, Java, Swift, JavaScript, MATLAB, SQL, Git, OOP, DSA, Quant Finance", 'output');
-        else if (s === 'about') addToHistory("📄 Heet Shah — Applied Math & CS @ UAB, 3.46 GPA, 3x Dean's List, Finance Minor", 'output');
-        else if (s === 'experience') addToHistory("💼 SASS Math Tutor, Dean's Office Assistant, Fizz Ambassador, Sports Academy TA", 'output');
+        if (s === 'projects') addToHistory("📁 Projects: Anthem AI (drone traffic monitoring), Portal (logistics marketplace), Chat-Native Logistics venture, C++ Tensor & Matrix Library, Best B4 iOS App, Sokoban (C), Student Info AI, Networking & Probability repos", 'output');
+        else if (s === 'skills') addToHistory("🛠️ Skills: Python, TypeScript, C++, C, Swift, SQL | React 18, Node/Express, FastAPI, Socket.io | PostgreSQL, MongoDB, Firestore | Firebase, Docker, AWS, CI/CD | YOLOv8, OpenCV, PyTorch | Tableau, GA4, A/B Testing | Linear Algebra, Calculus, Statistics", 'output');
+        else if (s === 'about') addToHistory("📄 Heet Shah — Applied Math & CS @ UAB, 3.46 GPA, 3x Dean's List, Finance Minor | Jr Full Stack Engineer + Data Analytics Intern", 'output');
+        else if (s === 'experience') addToHistory("💼 Jr Full Stack Engineer @ Y Stem and Chess, Data Analytics & Research Intern @ ISS, SASS Math Tutor, Dean's Office Assistant, Fizz Ambassador, Sports Academy TA", 'output');
         else if (s) addToHistory(`📄 Use 'goto ${s}' to navigate there!`, 'output');
         else addToHistory('Usage: cat <section>', 'error');
         break;
