@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { RESUME_URL } from '@/data/profile';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'Heet2023shah@gmail.com', href: 'mailto:Heet2023shah@gmail.com' },
@@ -46,7 +47,8 @@ export default function Contact() {
       <div ref={containerRef} className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">Let's <span className="text-gradient">Connect</span></h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">Have an opportunity or just want to chat? I'd love to hear from you.</p>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-4">Open to software engineering, data, and quantitative roles.</p>
+          <a href={RESUME_URL} download="Heet_Shah_Resume.pdf" className="text-sm font-medium text-accent underline underline-offset-4">Download resume (PDF)</a>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">

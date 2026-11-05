@@ -3,17 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, Menu, X, ChevronDown } from 'lucide-react';
 import { useTheme, themeConfig, ThemeName } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
-import EyeFollowCursor from '@/components/effects/EyeFollowCursor';
+import { RESUME_URL } from '@/data/profile';
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Education', href: '#education' },
-  { name: 'Certificates', href: '#certificates' },
-  { name: 'Hobbies', href: '#hobbies' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'About', href: '/#about' },
+  { name: 'Experience', href: '/#experience' },
+  { name: 'Projects', href: '/#projects' },
+  { name: 'Skills', href: '/#skills' },
+  { name: 'Education', href: '/#education' },
+  { name: 'Contact', href: '/#contact' },
+  { name: 'Lab', href: '/lab' },
 ];
 
 export default function Navbar() {
@@ -33,15 +32,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo + Eyes */}
           <div className="flex items-center gap-3">
-            <motion.a
-              href="#"
-              className="text-xl font-bold text-gradient"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Portfolio
-            </motion.a>
-            <EyeFollowCursor size={18} />
+            <a href="/" className="text-lg font-semibold tracking-tight">
+              Heet Shah
+            </a>
           </div>
 
           {/* Desktop Navigation */}
@@ -50,9 +43,7 @@ export default function Navbar() {
               <motion.a
                 key={item.name}
                 href={item.href}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-accent/50"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.name}
               </motion.a>
@@ -61,6 +52,9 @@ export default function Navbar() {
 
           {/* Theme Controls */}
           <div className="hidden md:flex items-center gap-2">
+            <Button asChild size="sm" variant="outline">
+              <a href={RESUME_URL} download="Heet_Shah_Resume.pdf">Resume</a>
+            </Button>
             {/* Theme Dropdown */}
             <div className="relative">
               <Button

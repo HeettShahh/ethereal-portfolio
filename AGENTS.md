@@ -1,0 +1,1 @@
+- Portfolio content lives in src/data/profile.ts and the main page uses src/components/pro; theme playgrounds render only on /lab. Why: one source of truth for resume facts, and the main page stays formal.
