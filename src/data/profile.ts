@@ -1,6 +1,4 @@
-import resumeAsset from '@/assets/Heet_Shah_Resume.pdf.asset.json';
-
-export const RESUME_URL = resumeAsset.url;
+export const RESUME_URL = '/downloads/Heet_Shah_Resume.pdf';
 
 export const profile = {
   name: 'Heet Shah',
@@ -10,6 +8,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/heetshahh',
   github: 'https://github.com/HeettShahh',
   location: 'Birmingham, AL',
+  availability: 'Open to work: full-time software, data, and quantitative roles anywhere in the USA.',
   summary:
     'Full-stack engineer and dual-degree student in Computer Science and Applied Mathematics at UAB, with a minor in Finance. I build production web systems, data pipelines, and quantitative tools, and I measure the impact of my work in latency, coverage, and dollars saved.',
 };
@@ -18,10 +17,10 @@ export const experience = [
   {
     role: 'Associate Software Engineer',
     company: 'Kolossos Capital Management & Meridian Creative Group',
-    period: 'Sep 2026 – Present',
+    period: 'Sep 2026',
     points: [
-      'Engineer full-stack React/TypeScript applications and RESTful APIs for financial and creative management dashboards.',
-      'Architect databases and deploy CI/CD workflows across AWS and GCP.',
+      'Engineered full-stack React/TypeScript applications and RESTful APIs for financial and creative management dashboards.',
+      'Architected databases and deployed CI/CD workflows across AWS and GCP.',
     ],
     stack: ['React', 'TypeScript', 'REST', 'AWS', 'GCP', 'CI/CD'],
   },

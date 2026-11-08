@@ -12,7 +12,7 @@ interface Message {
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/portfolio-chat`;
 
 const SUGGESTED_QUESTIONS = [
-  "What is Heet's current role?",
+  "Is Heet open to work?",
   "Summarize his engineering impact",
   "Which projects show ML experience?",
   "Why should we hire Heet?",

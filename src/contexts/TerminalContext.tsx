@@ -234,7 +234,7 @@ ${profile.location}
 
 ${profile.summary}
 
-Current: Associate Software Engineer @ Kolossos Capital Management & Meridian Creative Group
+Status: ${profile.availability}
 Education: B.S. Mathematics + B.A. Computer Science (Finance minor), UAB, May 2027
 Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
@@ -397,7 +397,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'who':
-        addToHistory('Heet Shah, Associate Software Engineer and Math/CS student at UAB. Type "about" for more.', 'output');
+        addToHistory('Heet Shah, software engineer and Math/CS student at UAB, open to full-time roles in the USA. Type "about" for more.', 'output');
         break;
 
       case 'where':
@@ -421,7 +421,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'work':
-        addToHistory("Associate Software Engineer @ Kolossos Capital Management & Meridian Creative Group. Type 'experience' for details.", 'output');
+        addToHistory(`${profile.availability} Type 'experience' for details.`, 'output');
         break;
 
       case 'play':
@@ -541,7 +541,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
     \\___)=(___/       GPA: 3.51 | Dean's List
                       Shell: Terminal.tsx
                       Theme: ${themeConfig[theme].name} ${themeConfig[theme].icon}
-                      Role: Associate Software Engineer
+                      Status: Open to work (USA)
                       Status: Open to Opportunities ✅
         `, 'success');
         break;
@@ -585,7 +585,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         const s = args[0];
         if (s === 'projects') addToHistory("📁 Projects: Anthem AI (drone traffic monitoring), Portal (logistics marketplace), Chat-Native Logistics venture, C++ Tensor & Matrix Library, Best B4 iOS App, Sokoban (C), Student Info AI, Networking & Probability repos", 'output');
         else if (s === 'skills') addToHistory("🛠️ Skills: Python, TypeScript, C++, C, Swift, SQL | React 18, Node/Express, FastAPI, Socket.io | PostgreSQL, MongoDB, Firestore | Firebase, Docker, AWS, CI/CD | YOLOv8, OpenCV, PyTorch | Tableau, GA4, A/B Testing | Linear Algebra, Calculus, Statistics", 'output');
-        else if (s === 'about') addToHistory("Heet Shah - Math & CS at UAB, Finance minor, 3.51 GPA, Dean's List | Associate Software Engineer", 'output');
+        else if (s === 'about') addToHistory("Heet Shah - Math & CS at UAB, Finance minor, 3.51 GPA, Dean's List | Open to full-time roles", 'output');
         else if (s === 'experience') addToHistory(experience.map(e => `${e.role} @ ${e.company}`).join('\n'), 'output');
         else if (s) addToHistory(`📄 Use 'goto ${s}' to navigate there!`, 'output');
         else addToHistory('Usage: cat <section>', 'error');

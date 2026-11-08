@@ -11,6 +11,9 @@ export function ProHero() {
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="text-sm uppercase tracking-[0.25em] text-accent mb-6">
           {profile.title}
         </motion.p>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.05 }} className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/70 px-3 py-1 text-xs text-muted-foreground">
+          <span className="h-2 w-2 rounded-full bg-accent" /> Open to work · Full-time roles across the USA
+        </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="text-5xl sm:text-7xl font-semibold tracking-tight mb-6">
           {profile.name}
         </motion.h1>
