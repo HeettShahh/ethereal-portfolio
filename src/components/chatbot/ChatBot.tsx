@@ -12,16 +12,16 @@ interface Message {
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/portfolio-chat`;
 
 const SUGGESTED_QUESTIONS = [
-  "What's your tech stack?",
-  "Tell me about your experience",
-  "What certifications do you have?",
-  "Why should I hire you?",
+  "What is Heet's current role?",
+  "Summarize his engineering impact",
+  "Which projects show ML experience?",
+  "Why should we hire Heet?",
 ];
 
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', content: "👋 Hi! I'm the portfolio AI assistant. Ask me anything about my professional background, skills, or experience!" }
+    { role: 'assistant', content: "Hello, I'm Heet Shah's portfolio assistant. Ask about his experience, projects, skills, or availability. You can also ask from the terminal with `ask <question>`." }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);

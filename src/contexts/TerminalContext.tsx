@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 import { useTheme, ThemeName, themeConfig } from './ThemeContext';
+import { profile, experience, projects, skills, education, honors, certifications, RESUME_URL } from '@/data/profile';
 
 interface Command {
   input: string;
@@ -22,7 +23,7 @@ interface TerminalContextType {
 const TerminalContext = createContext<TerminalContextType | undefined>(undefined);
 
 const AVAILABLE_COMMANDS = [
-  'help', 'about', 'skills', 'projects', 'experience', 'contact',
+  'help', 'ask', 'about', 'skills', 'projects', 'experience', 'contact',
   'clear', 'theme', 'goto', 'whoami', 'ls', 'cat', 'date', 'matrix',
   'neofetch', 'cowsay', 'fortune', 'exit', 'sudo', 'hack', 'credits',
   'animate', 'secret', 'rickroll', 'weather', 'joke', 'motivate',
@@ -36,6 +37,7 @@ const AVAILABLE_COMMANDS = [
 
 const COMMAND_HELP: Record<string, string> = {
   help: 'Show available commands',
+  ask: 'Ask the AI assistant (ask <question>)',
   about: 'Learn about Heet Shah',
   skills: 'View technical skills',
   projects: 'Browse projects',
@@ -77,14 +79,7 @@ const COMMAND_HELP: Record<string, string> = {
 };
 
 const SARCASTIC_RESPONSES = [
-  "Oh wow, you really typed that. Impressive.",
-  "I've seen better commands from a keyboard cat.",
-  "That's not a command. Type 'help' if you're lost.",
-  "Even my pet turtle types better commands.",
-  "Nice try, but I'm not impressed.",
-  "I'd give that command a solid 2/10.",
-  "Command not found. Try 'help' — you clearly need it.",
-  "404: Command not found. Also, your sense of direction.",
+  "Command not found. Type 'help' to see available commands.",
 ];
 
 const JOKES = [
@@ -123,6 +118,24 @@ const ANIMATIONS = [
   "confetti", "fireworks", "matrix", "particles", "wave", "shake", "glow", "pulse"
 ];
 
+async function askAssistant(question: string): Promise<string> {
+  const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/portfolio-chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+    body: JSON.stringify({ messages: [{ role: 'user', content: question }] }),
+  });
+  if (!resp.ok) throw new Error('The assistant is unavailable right now. Please try again shortly.');
+  const raw = await resp.text();
+  let out = '';
+  for (const line of raw.split('\n')) {
+    if (!line.startsWith('data: ')) continue;
+    const data = line.slice(6).trim();
+    if (data === '[DONE]') break;
+    try { out += JSON.parse(data).choices?.[0]?.delta?.content ?? ''; } catch { /* partial line */ }
+  }
+  return out.trim() || 'No answer received.';
+}
+
 export function TerminalProvider({ children }: { children: React.ReactNode }) {
   const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
@@ -131,11 +144,11 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
       input: '',
       output: `
 ╔═══════════════════════════════════════════════════════════╗
-║  🖥️  Heet Shah's Portfolio Terminal v2.0                   ║
+║  Heet Shah - Portfolio Terminal                             ║
 ║  Type 'help' for available commands                        ║
 ║  Press Ctrl+\` to toggle terminal                           ║
 ║                                                             ║
-║  Try: about, skills, theme galaxy, secret, joke             ║
+║  Try: about, experience, ask <question>                    ║
 ╚═══════════════════════════════════════════════════════════╝
       `,
       timestamp: new Date(),
@@ -170,7 +183,7 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
   const toggleTerminal = useCallback(() => setIsOpen(prev => !prev), []);
   
   const clearHistory = useCallback(() => {
-    setHistory([{ input: '', output: '🧹 Terminal cleared. Fresh start!', timestamp: new Date(), type: 'system' }]);
+    setHistory([{ input: '', output: 'Terminal cleared.', timestamp: new Date(), type: 'system' }]);
   }, []);
 
   const triggerAnimation = useCallback((type: string) => {
@@ -204,191 +217,81 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
         );
         break;
 
+      case 'ask': {
+        const q = command.trim().slice(3).trim();
+        if (!q) { addToHistory("Usage: ask <question>\nExample: ask why should we hire Heet?", 'error'); break; }
+        addToHistory('Asking the portfolio assistant...', 'system');
+        askAssistant(q)
+          .then(ans => setHistory(prev => [...prev, { input: '', output: ans, timestamp: new Date(), type: 'success' }]))
+          .catch((e: Error) => setHistory(prev => [...prev, { input: '', output: e.message, timestamp: new Date(), type: 'error' }]));
+        break;
+      }
+
       case 'about':
-        addToHistory(`
-┌─ About Heet Shah ─────────────────────────────────────────┐
-│                                                            │
-│  🎓 Dual BS in Applied Math & BA in Computer Science       │
-│  📍 University of Alabama at Birmingham                    │
-│  💼 Minor in Finance | GPA: 3.46                           │
-│  🏆 3x Dean's List | UAB International Scholar             │
-│  🧠 Full stack + data: React, Node, FastAPI, MongoDB       │
-│  🎯 Software Engineer & Quant-minded Builder               │
-│                                                            │
-│  Currently: Jr Full Stack Engineer @ Y Stem and Chess      │
-│             Data Analytics & Research Intern @ ISS         │
-│             SASS Math Tutor + Dean's Office Assistant      │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-        `, 'success');
+        addToHistory(`Heet Shah
+${profile.title}
+${profile.location}
+
+${profile.summary}
+
+Current: Associate Software Engineer @ Kolossos Capital Management & Meridian Creative Group
+Education: B.S. Mathematics + B.A. Computer Science (Finance minor), UAB, May 2027
+Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'skills':
-        addToHistory(`
-┌─ Technical Skills ────────────────────────────────────────┐
-│                                                            │
-│  Languages:  Python ██████████ 90%                         │
-│             TypeScript █████████ 88%                       │
-│             C++ ████████ 85%  |  SQL ████████ 85%          │
-│             C ████████ 80%  |  Swift ███████ 74%           │
-│                                                            │
-│  Frontend:  React 18 ██████████ 90%                        │
-│            Tailwind + shadcn █████████ 88%                 │
-│            Framer Motion ████████ 82%                      │
-│                                                            │
-│  Backend:   Node/Express █████████ 88%                     │
-│            FastAPI ████████ 84%                            │
-│            Socket.io █████████ 85%                         │
-│            Microservices (DDD) ████████ 82%                │
-│                                                            │
-│  Data:      PostgreSQL 85% | MongoDB 84% | Firestore 86%   │
-│  Cloud:     Firebase 88% | Docker 78% | AWS 72% | CI/CD    │
-│  ML/CV:     YOLOv8 85% | OpenCV 80% | PyTorch 74%          │
-│  Analytics: Tableau 86% | GA4 85% | A/B Testing 84%        │
-│  Math:      Calc I-III 95% | Linear Algebra 92% | Stats    │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-        `, 'success');
+        addToHistory(skills.map(g => `${g.group.padEnd(20)} ${g.items.join(', ')}`).join('\n'), 'success');
         break;
 
       case 'projects':
-        addToHistory(`
-📁 Featured Projects:
-
-  1. 🚦 Anthem AI — Drone-Based Traffic Monitoring
-     → YOLOv8 + OpenCV detection, FastAPI backend, live dashboard
-
-  2. 📦 Portal — Full-Stack Logistics Marketplace
-     → Socket.io matching engine, Firebase infra, React 18 + TS
-
-  3. 💬 Chat-Native Local Logistics Platform
-     → iMessage-first ordering & dispatch venture (in development)
-
-  4. 🔢 C++ Tensor & Matrix Library (Quant Simulation)
-     → Templates, STL, OHLC tensors, exception safety
-
-  5. 📱 Best B4 — iOS Expiry Tracker (Swift)
-     → Core Data, notifications, receipt scanning
-
-  6. 🎮 Sokoban Game in C  |  🤖 Student Info AI
-     → Systems programming + AI-assisted academic assistant
-
-  7. 🌐 Networking, Probability & Academic C++ OOP repos
-     → Coursework engineering portfolio on GitHub
-
-Type 'goto projects' to see them in the portfolio!
-        `, 'output');
+        addToHistory(projects.map((p, i) => `${i + 1}. ${p.name} - ${p.subtitle}\n   ${p.stack.join(', ')}\n   ${p.points[0]}${p.link ? `\n   ${p.link}` : ''}`).join('\n\n') + `\n\nType 'goto projects' to view them on the page.`, 'output');
         break;
 
       case 'experience':
-        addToHistory(`
-💼 Work Experience:
-
-  ♟️ Junior Full Stack Engineer — Y Stem and Chess (May 2026 – Present)
-     Cut page load 30%, DDD microservices, Socket.io realtime, 90%+ tests
-
-  📊 Data Analytics & Research Intern — ISS (May 2026 – Present)
-     190+ countries, 50k+ users, GA4 + SQL ETL, Tableau/Looker dashboards
-
-  🏫 SASS Math Tutor — UAB (Aug 2025 – Present)
-     Tutoring Division I athletes in Calculus I/II & Algebra (CRLA certified)
-
-  🏢 Student Assistant — Dean's Office, UAB (Apr 2025 – Present)
-     Administrative support, Excel analysis, 20+ daily appointments
-
-  📱 Campus Ambassador — Fizz (Feb 2024)
-     Promoted app to 150+ students
-
-  ⚽ Teacher Assistant — H.B.K Sports Academy, India (2021–2022)
-     Assisted 3+ weekly sessions for 30+ students per class
-        `, 'success');
+        addToHistory(experience.map(e => `${e.role} - ${e.company}\n${e.period}\n${e.points.map(pt => `  - ${pt}`).join('\n')}`).join('\n\n'), 'success');
         break;
 
-
       case 'education':
-        addToHistory(`
-🎓 Education — University of Alabama at Birmingham
-
-  📐 BS Applied Mathematics (2025 – 2027)
-     Calc I-III, Linear Algebra, Diff Eq, Optimization
-
-  💻 BA Computer Science (2023 – 2027)
-     Python, C++, Java, Swift, DSA, iOS Development
-
-  💰 Minor in Finance (2025 – 2027)
-     Portfolio Theory, Risk Management, Markets
-
-  📊 GPA: 3.46 | 3x Dean's List
-        `, 'success');
+        addToHistory(`University of Alabama at Birmingham\n${education.map(e => `  ${e.degree} (${e.detail}) - ${e.period}`).join('\n')}\n  Cumulative GPA: 3.51\n  Honors: ${honors.join(', ')}`, 'success');
         break;
 
       case 'gpa':
-        addToHistory(`📊 Current GPA: 3.46 / 4.0\n🏆 Dean's List: Fall 2023, Spring 2025, Fall 2025`, 'success');
+        addToHistory(`Cumulative GPA: 3.51 / 4.0\nHonors: ${honors.join(', ')}`, 'success');
         break;
 
       case 'resume':
-        addToHistory(`📄 Resume: Available in the portfolio. Scroll to the Contact section or ask the AI chatbot!`, 'success');
+        addToHistory(`Downloading resume (PDF)...`, 'success');
+        { const a = document.createElement('a'); a.href = RESUME_URL; a.download = 'Heet_Shah_Resume.pdf'; document.body.appendChild(a); a.click(); a.remove(); }
         break;
 
       case 'linkedin':
-        addToHistory(`💼 LinkedIn: linkedin.com/in/heetshahh\n🔗 Opening...`, 'success');
-        window.open('https://www.linkedin.com/in/heetshahh/', '_blank');
+        addToHistory(`LinkedIn: linkedin.com/in/heetshahh (opening...)`, 'success');
+        window.open(profile.linkedin, '_blank');
         break;
 
       case 'github':
-        addToHistory(`🐙 GitHub: github.com/HeettShahh\n🔗 Opening...`, 'success');
-        window.open('https://github.com/HeettShahh', '_blank');
+        addToHistory(`GitHub: github.com/HeettShahh (opening...)`, 'success');
+        window.open(profile.github, '_blank');
         break;
 
       case 'languages':
-        addToHistory(`
-🌐 Languages:
-  🇮🇳 Hindi — Native
-  🇮🇳 Gujarati — Native
-  🇺🇸 English — Full Professional
-  🇫🇷 French — Elementary
-        `, 'success');
+        addToHistory(`English (fluent), Hindi (native)`, 'success');
         break;
 
       case 'certifications':
-        addToHistory(`
-📜 Certifications:
-  ✅ International Tutor — College Reading & Learning Association
-  ✅ Intro to AI — Great Learning
-  ✅ Programming w/ JavaScript — Google
-  ✅ CS50 — Harvard University
-  ✅ Programming w/ Python — Programming Hero
-        `, 'success');
+        addToHistory(certifications.map(c => `  - ${c.name} - ${c.issuer}`).join('\n'), 'success');
         break;
 
       case 'awards':
-        addToHistory(`
-🏆 Honors & Awards:
-  🎖️ Dean's List — UAB (Fall 2023, Spring 2025, Fall 2025)
-  🎓 UAB International Scholarship Recipient (Aug 2023)
-        `, 'success');
+        addToHistory(honors.map(h => `  - ${h}`).join('\n'), 'success');
         break;
 
       case 'hobbies':
-        addToHistory(`
-🎯 Hobbies:
-  📈 Stock Market Analysis & Trading
-  🧮 Mathematical Puzzles
-  🏏 Cricket & Sports
-  🎮 Competitive Gaming
-  📚 Reading (Finance & Tech)
-        `, 'success');
+        addToHistory(`Tutoring advanced mathematics, sports, and following financial markets.`, 'success');
         break;
 
       case 'contact':
-        addToHistory(`
-📧 Email: heetshah@uab.edu
-🐙 GitHub: github.com/HeettShahh
-💼 LinkedIn: linkedin.com/in/heetshahh
-📍 Birmingham, Alabama
-
-Or scroll down to the contact section! 📬
-        `, 'success');
+        addToHistory(`Email:    ${profile.email}\nPhone:    ${profile.phone}\nLinkedIn: linkedin.com/in/heetshahh\nGitHub:   github.com/HeettShahh\nLocation: ${profile.location}\n\nOr use the contact form: goto contact`, 'success');
         break;
 
       case 'theme': {
@@ -494,7 +397,7 @@ Or scroll down to the contact section! 📬
         break;
 
       case 'who':
-        addToHistory('👤 Heet Shah — Applied Math & CS @ UAB, Junior Full Stack Engineer & Data Analytics Intern. Type "about" for more!', 'output');
+        addToHistory('Heet Shah, Associate Software Engineer and Math/CS student at UAB. Type "about" for more.', 'output');
         break;
 
       case 'where':
@@ -518,7 +421,7 @@ Or scroll down to the contact section! 📬
         break;
 
       case 'work':
-        addToHistory("💼 Full Stack Engineer @ Y Stem and Chess + Data Analytics Intern @ ISS. Type 'experience' for details!", 'output');
+        addToHistory("Associate Software Engineer @ Kolossos Capital Management & Meridian Creative Group. Type 'experience' for details.", 'output');
         break;
 
       case 'play':
@@ -635,10 +538,10 @@ Or scroll down to the contact section! 📬
       //   \\ \\        Host: Lovable Cloud ☁️
      (|     | )       Kernel: React 18.3.1
     /'\\_   _/\`\\       Developer: Heet Shah
-    \\___)=(___/       GPA: 3.46 | Dean's List x3
+    \\___)=(___/       GPA: 3.51 | Dean's List
                       Shell: Terminal.tsx
                       Theme: ${themeConfig[theme].name} ${themeConfig[theme].icon}
-                      Skills: Python, TS, C++, React, FastAPI
+                      Role: Associate Software Engineer
                       Status: Open to Opportunities ✅
         `, 'success');
         break;
@@ -682,8 +585,8 @@ Or scroll down to the contact section! 📬
         const s = args[0];
         if (s === 'projects') addToHistory("📁 Projects: Anthem AI (drone traffic monitoring), Portal (logistics marketplace), Chat-Native Logistics venture, C++ Tensor & Matrix Library, Best B4 iOS App, Sokoban (C), Student Info AI, Networking & Probability repos", 'output');
         else if (s === 'skills') addToHistory("🛠️ Skills: Python, TypeScript, C++, C, Swift, SQL | React 18, Node/Express, FastAPI, Socket.io | PostgreSQL, MongoDB, Firestore | Firebase, Docker, AWS, CI/CD | YOLOv8, OpenCV, PyTorch | Tableau, GA4, A/B Testing | Linear Algebra, Calculus, Statistics", 'output');
-        else if (s === 'about') addToHistory("📄 Heet Shah — Applied Math & CS @ UAB, 3.46 GPA, 3x Dean's List, Finance Minor | Jr Full Stack Engineer + Data Analytics Intern", 'output');
-        else if (s === 'experience') addToHistory("💼 Jr Full Stack Engineer @ Y Stem and Chess, Data Analytics & Research Intern @ ISS, SASS Math Tutor, Dean's Office Assistant, Fizz Ambassador, Sports Academy TA", 'output');
+        else if (s === 'about') addToHistory("Heet Shah - Math & CS at UAB, Finance minor, 3.51 GPA, Dean's List | Associate Software Engineer", 'output');
+        else if (s === 'experience') addToHistory(experience.map(e => `${e.role} @ ${e.company}`).join('\n'), 'output');
         else if (s) addToHistory(`📄 Use 'goto ${s}' to navigate there!`, 'output');
         else addToHistory('Usage: cat <section>', 'error');
         break;
