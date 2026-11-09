@@ -1,5 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState, useEffect, useCallback } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 import { TrendingUp, TrendingDown, DollarSign, BarChart3, PieChart, Shuffle, ShoppingCart, ArrowUpDown, Wallet } from 'lucide-react';
 
 interface Stock {
@@ -32,26 +33,47 @@ const STOCK_DEFS = [
   { symbol: 'DIS', name: 'Walt Disney', price: 112.90, color: '#6366f1', sector: 'Media' },
 ];
 
-function useSimulatedStocks() {
+type FeedStatus = 'loading' | 'live' | 'closed' | 'offline';
+const POLL_MS = 20000; // 15 symbols every 20s stays inside the free 60 requests/minute limit
+
+function useLiveStocks() {
   const [stocks, setStocks] = useState<Stock[]>(() =>
     STOCK_DEFS.map(s => ({ ...s, prevClose: s.price, change: 0, changePercent: 0, history: [s.price] }))
   );
+  const [status, setStatus] = useState<FeedStatus>('loading');
+  const [updatedAt, setUpdatedAt] = useState<number | null>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setStocks(prev => prev.map(stock => {
-        const volatility = 0.002 + Math.random() * 0.006;
-        const drift = (Math.random() - 0.48) * volatility;
-        const newPrice = Math.max(1, stock.price * (1 + drift));
-        const change = newPrice - stock.prevClose;
-        const history = [...stock.history, newPrice].slice(-80);
-        return { ...stock, price: newPrice, change, changePercent: (change / stock.prevClose) * 100, history };
-      }));
-    }, 800);
-    return () => clearInterval(interval);
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke('stock-quotes', { body: { symbols: STOCK_DEFS.map(s => s.symbol) } });
+        if (error || !data?.quotes) throw error ?? new Error('no data');
+        if (cancelled) return;
+        const bySym: Record<string, { price?: number; change?: number; changePercent?: number; prevClose?: number; time?: number }> = {};
+        data.quotes.forEach((q: { symbol: string }) => (bySym[q.symbol] = q));
+        let newest = 0;
+        setStocks(prev => prev.map(st => {
+          const q = bySym[st.symbol];
+          if (!q?.price) return st;
+          newest = Math.max(newest, q.time ?? 0);
+          const history = st.history.length === 1 && st.history[0] === st.price && st.prevClose === st.price ? [q.prevClose ?? q.price, q.price] : [...st.history, q.price].slice(-80);
+          return { ...st, price: q.price, prevClose: q.prevClose ?? st.prevClose, change: q.change ?? 0, changePercent: q.changePercent ?? 0, history };
+        }));
+        setUpdatedAt(Date.now());
+        // Quotes older than 20 minutes mean the US market is closed
+        setStatus(newest && Date.now() / 1000 - newest > 1200 ? 'closed' : 'live');
+      } catch (e) {
+        console.error('stock-quotes failed', e);
+        if (!cancelled) setStatus('offline');
+      }
+    };
+    load();
+    const id = setInterval(load, POLL_MS);
+    return () => { cancelled = true; clearInterval(id); };
   }, []);
 
-  return stocks;
+  return { stocks, status, updatedAt };
 }
 
 // ─── Mini Trading App ───
@@ -374,7 +396,7 @@ function PredictionChallenge({ stocks }: { stocks: Stock[] }) {
 export default function StockPlayground() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-10%' });
-  const stocks = useSimulatedStocks();
+  const { stocks, status, updatedAt } = useLiveStocks();
   const [tab, setTab] = useState<'trade' | 'predict' | 'rebalance'>('trade');
 
   return (
@@ -391,7 +413,13 @@ export default function StockPlayground() {
             Mini Trading Platform
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Trade 15 simulated stocks with $100K virtual cash, predict price movements, and practice portfolio allocation.
+            Trade 15 real US stocks at live market prices with $100K of virtual cash, predict price movements, and practice portfolio allocation.
+          </p>
+          <p className="mt-3 text-xs text-muted-foreground">
+            {status === 'loading' && 'Loading market prices…'}
+            {status === 'live' && `Live prices from Finnhub · updated ${updatedAt ? new Date(updatedAt).toLocaleTimeString() : ''} · refreshes every 20s`}
+            {status === 'closed' && 'Market closed · showing last traded prices from Finnhub'}
+            {status === 'offline' && 'Live prices unavailable right now · showing reference prices'}
           </p>
         </div>
 
