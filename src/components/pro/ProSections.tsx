@@ -92,6 +92,7 @@ export function ProProjects() {
               <ul className="space-y-1.5 text-sm text-muted-foreground list-disc pl-5 mb-4">
                 {p.points.map((pt) => <li key={pt}>{pt}</li>)}
               </ul>
+              {'demo' in p && p.demo && <a href={p.demo} className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">Open live dashboard <ArrowRight className="h-3 w-3" /></a>}
               <div className="flex flex-wrap gap-2">{p.stack.map((s) => <Tag key={s}>{s}</Tag>)}</div>
             </motion.article>
           </Reveal>

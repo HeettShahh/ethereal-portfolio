@@ -6,7 +6,7 @@ export default defineTool({
   name: "get_skills",
   title: "Get skills",
   description:
-    "List Heet Shah's skills grouped by category with proficiency levels (0-100). Optionally filter to one category.",
+    "List Heet Shah's skills grouped by category. Optionally filter to one category.",
   inputSchema: {
     category: z
       .string()
@@ -22,7 +22,7 @@ export default defineTool({
       : skills
     ).map((g) => ({
       category: g.category,
-      items: g.items.map(([name, level]) => ({ name, level })),
+      items: g.items,
     }));
     return {
       content: [{ type: "text", text: JSON.stringify(groups, null, 2) }],

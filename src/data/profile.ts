@@ -81,6 +81,7 @@ export const projects = [
       'Multithreaded JavaFX dashboard with sub-200ms latency from frame to UI.',
     ],
     link: 'https://github.com/HeettShahh/Best_B4_CS422',
+    demo: '/anthem',
   },
   {
     name: 'PORTAL',

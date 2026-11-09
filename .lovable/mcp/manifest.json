@@ -69,7 +69,7 @@
       {
         "name": "get_skills",
         "title": "Get skills",
-        "description": "List Heet Shah's skills grouped by category with proficiency levels (0-100). Optionally filter to one category.",
+        "description": "List Heet Shah's skills grouped by category. Optionally filter to one category.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
