@@ -5,7 +5,7 @@ const corsHeaders = {
 };
 
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/udc_finnhub';
-const ALLOWED = /^[A-Z.]{1,6}$/;
+const ALLOWED = new Set(['AAPL','GOOGL','MSFT','AMZN','TSLA','NVDA','META','JPM','V','BRK.B','JNJ','WMT','XOM','KO','DIS']);
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -18,8 +18,8 @@ Deno.serve(async (req) => {
     if (!LOVABLE_API_KEY || !FINNHUB_KEY) return json({ error: 'Market data is not configured' }, 500);
 
     const { symbols } = await req.json().catch(() => ({ symbols: null }));
-    if (!Array.isArray(symbols) || symbols.length === 0 || symbols.length > 20 || !symbols.every((s) => typeof s === 'string' && ALLOWED.test(s))) {
-      return json({ error: 'symbols must be 1-20 uppercase tickers' }, 400);
+    if (!Array.isArray(symbols) || symbols.length === 0 || symbols.length > 20 || !symbols.every((s) => typeof s === 'string' && ALLOWED.has(s))) {
+      return json({ error: 'symbols must be supported tickers' }, 400);
     }
 
     const results = await Promise.all(symbols.map(async (symbol: string) => {
@@ -40,6 +40,6 @@ Deno.serve(async (req) => {
     return json({ quotes: results, fetchedAt: Date.now() });
   } catch (e) {
     console.error('stock-quotes error', e);
-    return json({ error: e instanceof Error ? e.message : 'Unknown error' }, 500);
+    return json({ error: 'Unable to load quotes' }, 500);
   }
 });
