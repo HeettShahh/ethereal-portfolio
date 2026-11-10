@@ -1,1 +1,2 @@
 - Portfolio content lives in src/data/profile.ts and the main page uses src/components/pro; theme playgrounds render only on /lab. Why: one source of truth for resume facts, and the main page stays formal.
+- Live stock quotes come from the stock-quotes backend function via the Finnhub connector; the browser never holds the key. Why: keeps the API key server-side and under the free rate limit.

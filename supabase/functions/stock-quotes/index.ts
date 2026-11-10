@@ -1,4 +1,8 @@
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': '*',
+};
 
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/udc_finnhub';
 const ALLOWED = /^[A-Z.]{1,6}$/;
