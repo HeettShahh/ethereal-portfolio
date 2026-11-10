@@ -51,7 +51,7 @@ function useLiveStocks() {
         if (error || !data?.quotes) throw error ?? new Error('no data');
         if (cancelled) return;
         const bySym: Record<string, { price?: number; change?: number; changePercent?: number; prevClose?: number; time?: number }> = {};
-        data.quotes.forEach((q: { symbol: string }) => (bySym[q.symbol] = q));
+        data.quotes.forEach((q: { symbol: string; price?: number }) => (bySym[q.symbol] = q));
         let newest = 0;
         setStocks(prev => prev.map(st => {
           const q = bySym[st.symbol];
