@@ -3,14 +3,14 @@ import { ReactNode } from 'react';
 
 export function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="relative z-10 py-24 scroll-mt-20">
-      <div className="container mx-auto max-w-5xl px-4">
+    <section id={id} className="relative z-10 py-20 sm:py-24 scroll-mt-20">
+      <div className="container mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="mb-12"
+          className="mb-10 border-t border-border pt-8"
         >
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent mb-3">{eyebrow}</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">{title}</h2>
@@ -26,7 +26,7 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.5, delay, ease: 'easeOut' }}
       className={className}
     >

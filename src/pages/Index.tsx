@@ -1,5 +1,4 @@
 import { ThemeProvider } from '@/contexts/ThemeContext';
-import { ScrollProvider } from '@/contexts/ScrollContext';
 import { TerminalProvider } from '@/contexts/TerminalContext';
 import AnimatedBackground from '@/components/backgrounds/AnimatedBackground';
 import Navbar from '@/components/navigation/Navbar';
@@ -11,18 +10,16 @@ import { ProHero, ProAbout, ProExperience, ProProjects, ProSkills, ProEducation 
 
 const Index = () => (
   <ThemeProvider>
-    <ScrollProvider>
       <TerminalProvider>
         <div className="relative min-h-screen overflow-x-hidden">
           {/* Theme background, softened so content reads clearly */}
-          <div className="pointer-events-none fixed inset-0 opacity-40">
+          <div className="pointer-events-none fixed inset-0">
             <AnimatedBackground />
           </div>
-          <div className="pointer-events-none fixed inset-0 bg-background/40" />
           <Navbar />
           <Terminal />
           <ChatBot />
-          <main>
+          <main id="main-content" tabIndex={-1}>
             <ProHero />
             <ProAbout />
             <ProExperience />
@@ -34,7 +31,6 @@ const Index = () => (
           <Footer />
         </div>
       </TerminalProvider>
-    </ScrollProvider>
   </ThemeProvider>
 );
 

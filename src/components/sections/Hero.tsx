@@ -15,7 +15,7 @@ const roles = [
   'Applied Mathematics Student',
   'Computer Science Student',
   'Finance Minor',
-  'Academic Tutor',
+  'Undergraduate Research Assistant',
   'Aspiring Quant Developer',
 ];
 

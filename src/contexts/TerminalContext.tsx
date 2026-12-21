@@ -287,7 +287,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'hobbies':
-        addToHistory(`Tutoring advanced mathematics, sports, and following financial markets.`, 'success');
+        addToHistory(`Exploring applied mathematics, sports, and following financial markets.`, 'success');
         break;
 
       case 'contact':
@@ -409,7 +409,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'sleep':
-        addToHistory("😴 Sleep? Heet's shipping microservices, drone CV pipelines, and tutoring athletes.", 'output');
+        addToHistory("😴 Sleep? Heet's developing microscopy workflows, with experience in microservices and drone CV pipelines.", 'output');
         break;
 
       case 'eat':

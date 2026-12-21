@@ -25,8 +25,8 @@ export const themeConfig: Record<ThemeName, {
     icon: '💼'
   },
   galaxy: { 
-    name: 'Galaxy', 
-    description: 'Cosmic purple/pink nebula',
+    name: 'Black Hole', 
+    description: 'Orbital geometry in cosmic violet',
     darkOnly: true,
     icon: '🌌'
   },

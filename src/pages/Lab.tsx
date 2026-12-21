@@ -24,7 +24,7 @@ const Lab = () => (
               </p>
             </div>
           </header>
-          <main><ThemePlayground /></main>
+          <main id="main-content" tabIndex={-1}><ThemePlayground /></main>
           <Footer />
         </div>
       </TerminalProvider>

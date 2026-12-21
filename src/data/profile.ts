@@ -10,10 +10,23 @@ export const profile = {
   location: 'Birmingham, AL',
   availability: 'Open to work: full-time software, data, and quantitative roles anywhere in the USA.',
   summary:
-    'Full-stack engineer and dual-degree student in Computer Science and Applied Mathematics at UAB, with a minor in Finance. I build production web systems, data pipelines, and quantitative tools, and I measure the impact of my work in latency, coverage, and dollars saved.',
+    'Full-stack engineer and dual-degree student in Computer Science and Applied Mathematics at UAB, with a minor in Finance. I build production web systems, scientific image-analysis workflows, data pipelines, and quantitative tools, and I measure the impact of my work in latency, coverage, and dollars saved.',
 };
 
 export const experience = [
+  {
+    role: 'Undergraduate Research Assistant',
+    company: 'Banaszak Holl Lab, UAB School of Engineering',
+    period: 'Nov 2026 – Present',
+    points: [
+      'Develop and maintain Python-based image-analysis workflows, adapting existing MATLAB/Mountains methods to analyze O-PTIR microscopy images of Advair Diskus and Wixela Inhub inhaler samples.',
+      'Analyze and classify particle composition across fluticasone propionate (FP), salmeterol xinafoate (SX), and lactose monohydrate (LH) channels, measuring particle counts and size distributions using D10, D50, D90, SPAN, and GSD.',
+      'Reproduced all 24 values in the F1 reference table using Python, matching the saved Mountains measurements at the reported precision.',
+      'Compare Python segmentation of raw microscopy images against Mountains results; investigate thresholding and aggregate-channel differences, improving median particle diameter across seven test fields from 3.58 to 5.35 µm, compared with 5.70 µm in Mountains.',
+      'Develop and refine image-classification methods using pixel hue and saturation to improve small-particle identification and reduce unclassified results; validate changes using experimental microscopy datasets.',
+    ],
+    stack: ['Python', 'Image Analysis', 'O-PTIR', 'MATLAB', 'Mountains', 'Particle Classification'],
+  },
   {
     role: 'Associate Software Engineer',
     company: 'Kolossos Capital Management & Meridian Creative Group',
@@ -39,7 +52,7 @@ export const experience = [
   {
     role: 'Data & Research Analyst',
     company: 'The International Sibling Society',
-    period: 'May 2026 – Aug 2026',
+    period: 'Jun 2026 – Aug 2026',
     points: [
       'Designed a four-module data architecture with GA4 event tracking and SQL ETL, monitoring 15+ KPIs across 50,000+ users in 190+ countries.',
       'Built daily-refreshing Tableau and Data Studio executive dashboards with anomaly alerts for 20+ stakeholders.',
@@ -51,9 +64,9 @@ export const experience = [
   {
     role: 'Academic Tutor (Math & Statistics)',
     company: 'UAB Student Athlete Support Services',
-    period: 'Aug 2025 – Present',
+    period: 'Aug 2025 – Dec 2026',
     points: [
-      'Teach Calculus I–III, Linear Algebra, Differential Equations, and Optimization to 10–15 student-athletes weekly.',
+      'Taught Calculus I–III, Linear Algebra, Differential Equations, and Optimization to 10–15 student-athletes weekly.',
       'Raised average grades by 1.5 letter grades with a 95% eligibility retention rate. CRLA certified.',
     ],
     stack: ['Calculus', 'Linear Algebra', 'Pedagogy'],
@@ -63,10 +76,24 @@ export const experience = [
     company: "UAB School of Engineering – Dean's Office",
     period: 'Apr 2025 – Present',
     points: [
-      'Automated 8 manual workflows in Python, cutting transcript processing from 10 hours to 20 minutes a week (15 hours saved weekly).',
+      'Developed Python scripts to automate 8 administrative workflows, reducing transcript processing from 10 hours to 20 minutes per week and reporting from 3 hours to 5 minutes.',
       'Maintain 500+ confidential records at 99.8% accuracy under FERPA with role-based audit trails.',
     ],
     stack: ['Python', 'Automation'],
+  },
+  {
+    role: 'Campus Brand Ambassador',
+    company: 'Fizz Mobile',
+    period: 'Feb 2024',
+    points: ['Promoted the Fizz app through on-campus outreach, engaging 150+ students and driving brand awareness in a single day.'],
+    stack: ['Outreach', 'Communication'],
+  },
+  {
+    role: "Teacher's Assistant",
+    company: 'H.B.Kapadia Sports Academy',
+    period: 'Aug 2021 – Oct 2022',
+    points: ['Assisted in 3+ weekly training sessions for 30+ students per class, delivering individualized coaching and improving participation.'],
+    stack: ['Coaching', 'Leadership'],
   },
 ];
 
@@ -77,7 +104,7 @@ export const projects = [
     stack: ['Python', 'FastAPI', 'YOLOv8', 'PostgreSQL', 'JavaFX'],
     points: [
       'FastAPI microservices and a YOLOv8 vision pipeline with 95%+ detection accuracy.',
-      'Replaces $50K+ stationary sensors, cutting potential infrastructure cost by over $500K.',
+      'PostgreSQL pipeline tracks traffic conditions over 5-, 15-, and 60-minute intervals; explored drone-based monitoring as a lower-cost alternative to stationary sensors.',
       'Multithreaded JavaFX dashboard with sub-200ms latency from frame to UI.',
     ],
     link: 'https://github.com/HeettShahh/Best_B4_CS422',
@@ -98,7 +125,7 @@ export const projects = [
     subtitle: 'iOS expiry tracker',
     stack: ['Swift', 'SwiftUI', 'Core Data', 'CloudKit', 'Vision'],
     points: [
-      'Tracks food expiration to reduce household waste by up to 25%.',
+      'Tracks food expiration with biometric authentication and expiration reminders.',
       'Offline Core Data storage with CloudKit sync and OCR receipt scanning.',
     ],
     link: 'https://github.com/HeettShahh/Best_B4_CS422',
@@ -126,6 +153,12 @@ export const projects = [
     points: ['Low-level memory management and efficient collision detection under strict constraints.'],
     link: 'https://github.com/HeettShahh/CS332_system_programming',
   },
+  {
+    name: 'Numerical Visualization',
+    subtitle: 'Computational mathematics and physics',
+    stack: ['MATLAB', 'Numerical Methods', 'Visualization'],
+    points: ['Developed 30+ MATLAB simulations of limits, derivatives, and integrals, alongside 10+ physics applications.'],
+  },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
@@ -133,7 +166,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Frontend & Mobile', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'Framer Motion', 'SwiftUI'] },
   { group: 'Backend & APIs', items: ['Node.js', 'Express', 'FastAPI', 'REST', 'Socket.io', 'JWT/OAuth'] },
   { group: 'Data & Cloud', items: ['PostgreSQL', 'MongoDB', 'Firebase', 'Supabase', 'AWS', 'GCP', 'Docker', 'CI/CD'] },
-  { group: 'AI/ML & Analytics', items: ['YOLOv8', 'PyTorch', 'OpenCV', 'NumPy', 'Pandas', 'scikit-learn', 'Tableau', 'GA4'] },
+  { group: 'AI/ML & Analytics', items: ['YOLOv8', 'PyTorch', 'OpenCV', 'O-PTIR Image Analysis', 'MountainsSPIP', 'Matplotlib', 'NumPy', 'Pandas', 'scikit-learn', 'Tableau', 'GA4'] },
   { group: 'Mathematics', items: ['Linear Algebra', 'Differential Equations', 'Optimization', 'Probability & Statistics', 'MATLAB'] },
 ];
 

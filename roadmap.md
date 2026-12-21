@@ -1,7 +1,7 @@
 # Roadmap
-- [x] Update outside-assistant connection data from resume
-- [x] Fix resume PDF download
-- [x] Kolossos = September 2026 only; open-to-work (full-time, USA) everywhere
-- [x] Anthem AI live traffic dashboard page
-- [x] Real stock prices in Stock playground (Finnhub)
-- [ ] Logistics venture: separate real web app (needs its own new project)
+- [ ] Synchronize new research experience and ended tutoring across portfolio, terminal, assistant, and agent connection.
+- [ ] Reduce shared animation/rendering overhead and split secondary page/demo loading.
+- [ ] Refine the formal visual presentation and mobile accessibility across themes.
+- [ ] Verify content, themes, terminal, assistant, Lab, and traffic dashboard.
+- [x] Replace the downloadable resume with the uploaded Heet A. Shah Resume PDF.
+- [ ] Logistics venture: separate real web app (needs its own new project).

@@ -13,7 +13,7 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/portfolio-ch
 
 const SUGGESTED_QUESTIONS = [
   "Is Heet open to work?",
-  "Summarize his engineering impact",
+  "What does Heet research at UAB?",
   "Which projects show ML experience?",
   "Why should we hire Heet?",
 ];
@@ -119,26 +119,29 @@ export default function ChatBot() {
     <>
       {/* Chat Toggle Button */}
       <motion.button
+        aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           'fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full',
-          'bg-gradient-to-br from-blue-500 to-purple-600 border border-white/20',
-          'flex items-center justify-center shadow-lg shadow-blue-500/25',
-          'hover:shadow-blue-500/40 transition-shadow'
+          'bg-primary border border-primary/20',
+          'flex items-center justify-center shadow-lg',
+          'hover:shadow-xl transition-shadow'
         )}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5 }}
+        transition={{ duration: .2 }}
       >
-        {isOpen ? <X className="w-6 h-6 text-white" /> : <MessageCircle className="w-6 h-6 text-white" />}
+        {isOpen ? <X className="w-6 h-6 text-primary-foreground" /> : <MessageCircle className="w-6 h-6 text-primary-foreground" />}
       </motion.button>
 
       {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            role="region" aria-label="Portfolio assistant conversation"
             className="fixed bottom-24 left-6 z-50 w-[360px] max-w-[calc(100vw-3rem)] h-[500px] max-h-[70vh]"
             initial={{ opacity: 0, y: 30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -147,19 +150,15 @@ export default function ChatBot() {
           >
             <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-border/50 flex flex-col glass-strong">
               {/* Header */}
-              <div className="px-4 py-3 bg-gradient-to-r from-blue-500/20 to-purple-500/20 border-b border-border/50 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-white" />
+              <div className="px-4 py-3 bg-secondary/60 border-b border-border/50 flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+                  <Bot className="w-4 h-4 text-primary-foreground" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold">Portfolio Assistant</h3>
                   <p className="text-xs text-muted-foreground">Ask about my career & skills</p>
                 </div>
-                <motion.span
-                  className="ml-auto w-2 h-2 rounded-full bg-emerald-500"
-                  animate={{ scale: [1, 1.3, 1], opacity: [1, 0.7, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
+                <span className="ml-auto h-2 w-2 rounded-full bg-accent" />
               </div>
 
               {/* Messages */}
@@ -172,14 +171,14 @@ export default function ChatBot() {
                     className={cn('flex gap-2', msg.role === 'user' ? 'justify-end' : 'justify-start')}
                   >
                     {msg.role === 'assistant' && (
-                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center flex-shrink-0 mt-1">
-                        <Bot className="w-3 h-3 text-white" />
+                      <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-1">
+                        <Bot className="w-3 h-3 text-primary-foreground" />
                       </div>
                     )}
                     <div className={cn(
                       'max-w-[80%] px-3 py-2 rounded-2xl text-sm',
                       msg.role === 'user'
-                        ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-br-md'
+                        ? 'bg-primary text-primary-foreground rounded-br-md'
                         : 'bg-muted/80 rounded-bl-md'
                     )}>
                       {msg.role === 'assistant' ? (
@@ -197,8 +196,8 @@ export default function ChatBot() {
                 ))}
                 {isLoading && messages[messages.length - 1]?.role === 'user' && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-2 items-center">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                      <Bot className="w-3 h-3 text-white" />
+                    <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                      <Bot className="w-3 h-3 text-primary-foreground" />
                     </div>
                     <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
                   </motion.div>
@@ -230,18 +229,20 @@ export default function ChatBot() {
                     ref={inputRef}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
+                    aria-label="Ask the portfolio assistant"
                     placeholder="Ask about my experience..."
                     className="flex-1 bg-muted/50 rounded-full px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-accent/50 placeholder:text-muted-foreground/60"
                     disabled={isLoading}
                   />
                   <motion.button
+                    aria-label="Send question"
                     type="submit"
                     disabled={!input.trim() || isLoading}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center disabled:opacity-50"
+                    className="w-9 h-9 rounded-full bg-primary flex items-center justify-center disabled:opacity-50"
                   >
-                    <Send className="w-4 h-4 text-white" />
+                    <Send className="w-4 h-4 text-primary-foreground" />
                   </motion.button>
                 </form>
               </div>

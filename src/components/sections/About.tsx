@@ -21,7 +21,7 @@ const highlights = [
   {
     icon: Users,
     title: 'Teaching & Leadership',
-    description: 'Mathematics tutor for Division I student-athletes, Dean\'s Office assistant, and mentor to junior developers.',
+    description: 'UAB research assistant, former mathematics tutor for Division I student-athletes, and mentor to junior developers.',
   },
 ];
 
@@ -50,14 +50,14 @@ export default function About() {
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Academic strengths include Multivariable Calculus (I–III), Linear Algebra, Probability & Statistics,
-              and engineering in Python, TypeScript, C++, and Swift. Currently maintaining a 3.46 GPA with multiple Dean's List honors.
+              and engineering in Python, TypeScript, C++, and Swift. Currently maintaining a 3.51 GPA with multiple Dean's List honors.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Currently a <strong className="text-accent">Junior Full Stack Engineer at Y Stem and Chess</strong>, building
-              domain-driven microservices and Socket.io realtime features for a chess education platform, and a{' '}
-              <strong className="text-accent">Data Analytics & Research Intern at The International Sibling Society</strong>,
-              owning analytics across 190+ countries and 50,000+ users. Also tutoring Division I student-athletes through SASS
-              and supporting the School of Engineering Dean's Office.
+              Currently an <strong className="text-accent">Undergraduate Research Assistant at Banaszak Holl Lab, UAB School of Engineering</strong>,
+              developing Python workflows for O-PTIR microscopy and validating particle classification against Mountains measurements.
+              Previous work includes full-stack engineering at Y STEM and CHESS, analytics across 190+ countries at ISS,
+              and academic tutoring through December 2026. I also support the School of Engineering Dean's Office.
+
             </p>
             <div className="flex flex-wrap gap-3">
               {['TypeScript', 'React 18', 'Node.js', 'Python', 'FastAPI', 'MongoDB', 'PostgreSQL', 'Firebase', 'Docker', 'C++', 'Swift', 'SQL'].map(lang => (

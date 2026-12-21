@@ -1,8 +1,10 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Menu, X, ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Sun, Moon, Menu, X, ChevronDown, Download } from 'lucide-react';
 import { useTheme, themeConfig, ThemeName } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { RESUME_URL } from '@/data/profile';
 
 const navItems = [
@@ -17,178 +19,47 @@ const navItems = [
 
 export default function Navbar() {
   const { theme, colorMode, setTheme, toggleColorMode } = useTheme();
-  const [isThemeOpen, setIsThemeOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const location = useLocation();
   const isDarkOnly = themeConfig[theme].darkOnly;
+  useEffect(() => {
+    if (!location.hash) return;
+    const element = document.getElementById(location.hash.slice(1));
+    element?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+  }, [location.hash, location.pathname]);
 
   return (
-    <motion.nav
-      className="fixed top-0 left-0 right-0 z-50 glass border-b border-border/50"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo + Eyes */}
-          <div className="flex items-center gap-3">
-            <a href="/" className="text-lg font-semibold tracking-tight">
-              Heet Shah
-            </a>
+    <nav aria-label="Main navigation" className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-md">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to content</a>
+      <div className="container mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex h-20 items-center justify-between gap-4">
+          <Link to="/" className="shrink-0 text-lg font-semibold tracking-tight">Heet Shah<span className="text-accent">.</span></Link>
+          <div className="hidden items-center gap-1 lg:flex">
+            {navItems.map(item => <Link key={item.name} to={item.href} className="rounded-md px-2.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{item.name}</Link>)}
           </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {item.name}
-              </motion.a>
-            ))}
+          <div className="hidden items-center gap-1 lg:flex">
+            <Button asChild size="sm" variant="outline"><a href={RESUME_URL} download="Heet_Shah_Resume.pdf"><Download className="mr-1 h-3.5 w-3.5" /> Resume</a></Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label="Choose theme"><span className="h-1.5 w-1.5 rounded-full bg-accent" /><span>{themeConfig[theme].name}</span><ChevronDown className="h-3.5 w-3.5" /></Button></DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64 rounded-xl p-2">
+                <DropdownMenuRadioGroup value={theme} onValueChange={value => setTheme(value as ThemeName)}>
+                  {(Object.keys(themeConfig) as ThemeName[]).map(key => <DropdownMenuRadioItem key={key} value={key} className="rounded-lg py-3 focus:bg-secondary focus:text-secondary-foreground"><div><div className="font-medium">{themeConfig[key].name}</div><div className="text-xs text-muted-foreground">{themeConfig[key].description}</div></div></DropdownMenuRadioItem>)}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Button variant="ghost" size="icon" aria-label={colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleColorMode} disabled={isDarkOnly}>{colorMode === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}</Button>
           </div>
-
-          {/* Theme Controls */}
-          <div className="hidden md:flex items-center gap-2">
-            <Button asChild size="sm" variant="outline">
-              <a href={RESUME_URL} download="Heet_Shah_Resume.pdf">Resume</a>
-            </Button>
-            {/* Theme Dropdown */}
-            <div className="relative">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setIsThemeOpen(!isThemeOpen)}
-                className="flex items-center gap-2"
-              >
-                <span>{themeConfig[theme].icon}</span>
-                <span className="text-sm">{themeConfig[theme].name}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${isThemeOpen ? 'rotate-180' : ''}`} />
-              </Button>
-              
-              <AnimatePresence>
-                {isThemeOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute right-0 mt-2 w-56 rounded-xl glass-strong border border-border/50 shadow-xl overflow-hidden"
-                  >
-                    {(Object.keys(themeConfig) as ThemeName[]).map((key) => (
-                      <button
-                        key={key}
-                        onClick={() => {
-                          setTheme(key);
-                          setIsThemeOpen(false);
-                        }}
-                        className={`w-full px-4 py-3 text-left flex items-center gap-3 hover:bg-accent/50 transition-colors ${
-                          theme === key ? 'bg-accent/30' : ''
-                        }`}
-                      >
-                        <span className="text-lg">{themeConfig[key].icon}</span>
-                        <div>
-                          <div className="text-sm font-medium">{themeConfig[key].name}</div>
-                          <div className="text-xs text-muted-foreground">{themeConfig[key].description}</div>
-                        </div>
-                        {themeConfig[key].darkOnly && (
-                          <span className="ml-auto text-xs text-muted-foreground">Dark</span>
-                        )}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Dark Mode Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleColorMode}
-              disabled={isDarkOnly}
-              className={isDarkOnly ? 'opacity-50 cursor-not-allowed' : ''}
-            >
-              <motion.div
-                key={colorMode}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                {colorMode === 'dark' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-              </motion.div>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-          >
-            {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </Button>
+          <Button variant="ghost" size="icon" aria-label={isMobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMobileOpen} aria-controls="mobile-navigation" className="lg:hidden" onClick={() => setIsMobileOpen(!isMobileOpen)}>{isMobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</Button>
         </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="md:hidden overflow-hidden"
-            >
-              <div className="py-4 space-y-2">
-                {navItems.map((item, index) => (
-                  <motion.a
-                    key={item.name}
-                    href={item.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    onClick={() => setIsMobileOpen(false)}
-                    className="block px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 rounded-lg transition-colors"
-                  >
-                    {item.name}
-                  </motion.a>
-                ))}
-                
-                <div className="pt-4 border-t border-border/50 flex items-center justify-between px-4">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-muted-foreground">Theme:</span>
-                    <select
-                      value={theme}
-                      onChange={(e) => setTheme(e.target.value as ThemeName)}
-                      className="bg-transparent text-sm font-medium focus:outline-none"
-                    >
-                      {(Object.keys(themeConfig) as ThemeName[]).map((key) => (
-                        <option key={key} value={key}>
-                          {themeConfig[key].icon} {themeConfig[key].name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={toggleColorMode}
-                    disabled={isDarkOnly}
-                  >
-                    {colorMode === 'dark' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {isMobileOpen && <div id="mobile-navigation" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border pb-5 pt-3 lg:hidden">
+          <div className="grid grid-cols-2 gap-1">{navItems.map(item => <Link key={item.name} to={item.href} onClick={() => setIsMobileOpen(false)} className="rounded-lg px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">{item.name}</Link>)}</div>
+          <div className="mt-4 flex items-center gap-2 border-t border-border pt-4">
+            <Select value={theme} onValueChange={value => setTheme(value as ThemeName)}><SelectTrigger aria-label="Choose theme" className="flex-1"><SelectValue /></SelectTrigger><SelectContent>{(Object.keys(themeConfig) as ThemeName[]).map(key => <SelectItem key={key} value={key}>{themeConfig[key].name}</SelectItem>)}</SelectContent></Select>
+            <Button variant="outline" size="icon" aria-label={colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleColorMode} disabled={isDarkOnly}>{colorMode === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}</Button>
+            <Button asChild variant="outline"><a href={RESUME_URL} download="Heet_Shah_Resume.pdf">Resume</a></Button>
+          </div>
+        </div>}
       </div>
-    </motion.nav>
+    </nav>
   );
 }
