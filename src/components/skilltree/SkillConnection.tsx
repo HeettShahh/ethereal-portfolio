@@ -88,10 +88,12 @@ export default function SkillConnection({ fromId, toId }: SkillConnectionProps) 
       {isUnlocked && (
         <>
           <motion.circle
+            cx={`${x1}%`}
+            cy={`${y1}%`}
             r="3"
             fill={color}
             filter={`url(#glow-${fromId}-${toId})`}
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0, cx: `${x1}%`, cy: `${y1}%` }}
             animate={{
               opacity: [0, 1, 1, 0],
               cx: [`${x1}%`, `${x1}%`, `${x2}%`, `${x2}%`],
@@ -105,9 +107,11 @@ export default function SkillConnection({ fromId, toId }: SkillConnectionProps) 
             }}
           />
           <motion.circle
+            cx={`${x1}%`}
+            cy={`${y1}%`}
             r="2"
             fill="white"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0, cx: `${x1}%`, cy: `${y1}%` }}
             animate={{
               opacity: [0, 0.8, 0.8, 0],
               cx: [`${x1}%`, `${x1}%`, `${x2}%`, `${x2}%`],

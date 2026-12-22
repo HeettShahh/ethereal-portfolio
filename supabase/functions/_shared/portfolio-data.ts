@@ -8,6 +8,17 @@ export const portfolioData = {
     "linkedin": "https://linkedin.com/in/heetshahh",
     "github": "https://github.com/HeettShahh",
     "location": "Birmingham, AL",
+    "interests": [
+      "Painting",
+      "Drawing",
+      "Tennis",
+      "Soccer",
+      "Pickleball",
+      "Badminton",
+      "Chess",
+      "Travelling",
+      "Adrenaline-rush activities"
+    ],
     "availability": "Open to work: full-time software, data, and quantitative roles anywhere in the USA.",
     "summary": "Full-stack engineer and dual-degree student in Computer Science and Applied Mathematics at UAB, with a minor in Finance. I build production web systems, scientific image-analysis workflows, data pipelines, and quantitative tools, and I measure the impact of my work in latency, coverage, and dollars saved."
   },
@@ -335,7 +346,7 @@ export const portfolioData = {
       "issuer": "Columbia University"
     },
     {
-      "name": "Finance and Quantitative Modeling for Analysis",
+      "name": "Finance and Quantitative Modeling for Analysts",
       "issuer": "University of Pennsylvania"
     },
     {
@@ -357,6 +368,10 @@ export const portfolioData = {
     {
       "name": "JavaScript",
       "issuer": "Google (Grasshopper)"
+    },
+    {
+      "name": "Fundamentals of Computer Science",
+      "issuer": "Hour of Code"
     }
   ]
 };

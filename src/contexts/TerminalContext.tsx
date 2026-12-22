@@ -287,7 +287,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'hobbies':
-        addToHistory(`Exploring applied mathematics, sports, and following financial markets.`, 'success');
+        addToHistory(profile.interests.join(', '), 'success');
         break;
 
       case 'contact':
@@ -583,10 +583,10 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
 
       case 'cat': {
         const s = args[0];
-        if (s === 'projects') addToHistory("📁 Projects: Anthem AI (drone traffic monitoring), Portal (logistics marketplace), Chat-Native Logistics venture, C++ Tensor & Matrix Library, Best B4 iOS App, Sokoban (C), Student Info AI, Networking & Probability repos", 'output');
-        else if (s === 'skills') addToHistory("🛠️ Skills: Python, TypeScript, C++, C, Swift, SQL | React 18, Node/Express, FastAPI, Socket.io | PostgreSQL, MongoDB, Firestore | Firebase, Docker, AWS, CI/CD | YOLOv8, OpenCV, PyTorch | Tableau, GA4, A/B Testing | Linear Algebra, Calculus, Statistics", 'output');
-        else if (s === 'about') addToHistory("Heet Shah - Math & CS at UAB, Finance minor, 3.51 GPA, Dean's List | Open to full-time roles", 'output');
-        else if (s === 'experience') addToHistory(experience.map(e => `${e.role} @ ${e.company}`).join('\n'), 'output');
+        if (s === 'projects') addToHistory(projects.map(p => `${p.name} — ${p.subtitle}\n${p.points.join('\n')}`).join('\n\n'), 'output');
+        else if (s === 'skills') addToHistory(skills.map(g => `${g.group}: ${g.items.join(', ')}`).join('\n'), 'output');
+        else if (s === 'about') addToHistory(`${profile.name}\n${profile.summary}\n${profile.availability}`, 'output');
+        else if (s === 'experience') addToHistory(experience.map(e => `${e.role} @ ${e.company}\n${e.period}\n${e.points.join('\n')}`).join('\n\n'), 'output');
         else if (s) addToHistory(`📄 Use 'goto ${s}' to navigate there!`, 'output');
         else addToHistory('Usage: cat <section>', 'error');
         break;

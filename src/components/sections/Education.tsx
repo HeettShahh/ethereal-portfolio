@@ -1,3 +1,4 @@
+import { certifications as profileCertifications } from '@/data/profile';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { GraduationCap, Award, BookOpen, Star, TrendingUp } from 'lucide-react';
@@ -30,13 +31,9 @@ const education = [
   },
 ];
 
-const certifications = [
-  { id: '1', name: 'CRLA International Tutoring', issuer: 'CRLA', year: '2025', gradient: 'from-violet-500 to-purple-500' },
-  { id: '2', name: 'CS50 – Harvard', issuer: 'Harvard University', year: '2020', gradient: 'from-red-500 to-rose-500' },
-  { id: '3', name: 'Introduction to AI', issuer: 'Great Learning', year: '2022', gradient: 'from-blue-500 to-cyan-500' },
-  { id: '4', name: 'JavaScript – Grasshopper', issuer: 'Google', year: '2021', gradient: 'from-emerald-500 to-green-500' },
-  { id: '5', name: 'Python Programming', issuer: 'Programming Hero', year: '2021', gradient: 'from-amber-500 to-orange-500' },
-];
+const certifications = profileCertifications.map(c => ({
+  id: c.name, name: c.name, issuer: c.issuer, year: '', gradient: 'from-primary to-accent',
+}));
 
 export default function Education() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -59,7 +56,7 @@ export default function Education() {
             <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
               <GraduationCap className="w-5 h-5 text-accent" />
               Education
-              <span className="ml-2 text-sm text-accent font-normal">GPA: 3.46</span>
+              <span className="ml-2 text-sm text-accent font-normal">GPA: 3.51</span>
             </h3>
             <div className="space-y-6">
               {education.map((edu, index) => (

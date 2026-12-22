@@ -1,3 +1,4 @@
+import { certifications } from '@/data/profile';
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Award, ExternalLink, Calendar, Building } from 'lucide-react';
@@ -13,56 +14,14 @@ interface Certificate {
   skills: string[];
 }
 
-const certificates: Certificate[] = [
-  {
-    id: 'crla',
-    title: 'International Tutor Training',
-    issuer: 'College Reading & Learning Association',
-    date: 'November 2025',
-    description: 'Certified in international tutoring standards, demonstrating expertise in academic support methodologies.',
-    skills: ['Tutoring', 'Academic Support', 'Communication', 'Pedagogy'],
-  },
-  {
-    id: 'cs50',
-    title: 'CS50 – Introduction to Computer Science',
-    issuer: 'Harvard University',
-    date: 'October 2020',
-    description: 'Completed Harvard\'s rigorous introduction to computer science covering algorithms, data structures, and software engineering.',
-    skills: ['C', 'Python', 'Algorithms', 'Data Structures'],
-  },
-  {
-    id: 'ai-intro',
-    title: 'Introduction to Artificial Intelligence',
-    issuer: 'Great Learning',
-    date: 'March 2022',
-    description: 'Foundations of AI including machine learning concepts, neural networks, and practical applications.',
-    skills: ['AI Fundamentals', 'Machine Learning', 'Neural Networks'],
-  },
-  {
-    id: 'js-google',
-    title: 'Programming Using JavaScript',
-    issuer: 'Google (Grasshopper)',
-    date: 'August 2021',
-    description: 'JavaScript programming fundamentals certified by Google\'s Grasshopper platform.',
-    skills: ['JavaScript', 'Web Development', 'Programming'],
-  },
-  {
-    id: 'python-hero',
-    title: 'Programming Using Python',
-    issuer: 'Programming Hero',
-    date: '2021',
-    description: 'Python programming proficiency covering data types, control structures, and practical application development.',
-    skills: ['Python', 'Scripting', 'Automation'],
-  },
-  {
-    id: 'cs-fundamentals',
-    title: 'Fundamentals of Computer Science',
-    issuer: 'Code.org / Hour of Code',
-    date: '2020',
-    description: 'Foundational computer science concepts including computational thinking and problem-solving.',
-    skills: ['CS Fundamentals', 'Computational Thinking', 'Logic'],
-  },
-];
+const certificates: Certificate[] = certifications.map(c => ({
+  id: c.name,
+  title: c.name,
+  issuer: c.issuer,
+  date: 'See resume',
+  description: `${c.name} — ${c.issuer}.`,
+  skills: [],
+}));
 
 export default function Certificates() {
   const containerRef = useRef<HTMLDivElement>(null);

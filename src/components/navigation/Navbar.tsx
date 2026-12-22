@@ -23,7 +23,10 @@ export default function Navbar() {
   const location = useLocation();
   const isDarkOnly = themeConfig[theme].darkOnly;
   useEffect(() => {
-    if (!location.hash) return;
+    if (!location.hash) {
+      if (location.pathname === '/') window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     const element = document.getElementById(location.hash.slice(1));
     element?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   }, [location.hash, location.pathname]);

@@ -18,8 +18,8 @@ const SUGGESTED_QUESTIONS = [
   "Why should we hire Heet?",
 ];
 
-export default function ChatBot() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function ChatBot({ initiallyOpen = false }: { initiallyOpen?: boolean }) {
+  const [isOpen, setIsOpen] = useState(initiallyOpen);
   const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', content: "Hello, I'm Heet Shah's portfolio assistant. Ask about his experience, projects, skills, or availability. You can also ask from the terminal with `ask <question>`." }
   ]);

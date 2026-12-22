@@ -1,3 +1,4 @@
+import { profile } from '@/data/profile';
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Gamepad2, Music, Plane, Book, Coffee, TrendingUp, Calculator, Dumbbell } from 'lucide-react';
@@ -11,72 +12,11 @@ interface Hobby {
   details: string[];
 }
 
-const hobbies: Hobby[] = [
-  {
-    id: 'finance',
-    title: 'Quantitative Finance',
-    description: 'Exploring market dynamics and portfolio theory',
-    icon: TrendingUp,
-    gradient: 'from-emerald-500 to-teal-500',
-    details: ['Options Pricing Models', 'Portfolio Optimization', 'Risk Analysis', 'Algorithmic Trading Concepts'],
-  },
-  {
-    id: 'math',
-    title: 'Mathematics',
-    description: 'Finding beauty in patterns and proofs',
-    icon: Calculator,
-    gradient: 'from-amber-500 to-orange-500',
-    details: ['Number Theory', 'Topology', 'Optimization Problems', 'Mathematical Modeling'],
-  },
-  {
-    id: 'gaming',
-    title: 'Gaming',
-    description: 'Exploring virtual worlds and strategies',
-    icon: Gamepad2,
-    gradient: 'from-violet-500 to-purple-500',
-    details: ['Strategy Games', 'RPGs', 'Competitive Esports', 'Game Theory Analysis'],
-  },
-  {
-    id: 'fitness',
-    title: 'Fitness',
-    description: 'Discipline through physical training',
-    icon: Dumbbell,
-    gradient: 'from-red-500 to-rose-500',
-    details: ['Weightlifting', 'Cricket', 'Swimming', 'Track & Field'],
-  },
-  {
-    id: 'music',
-    title: 'Music',
-    description: 'Rhythm and creative expression',
-    icon: Music,
-    gradient: 'from-cyan-500 to-blue-500',
-    details: ['Bollywood & Indian Classical', 'Hip-Hop', 'Electronic Music', 'Live Concerts'],
-  },
-  {
-    id: 'travel',
-    title: 'Travel',
-    description: 'Discovering new places and cultures',
-    icon: Plane,
-    gradient: 'from-sky-500 to-indigo-500',
-    details: ['Cultural Immersion', 'Food Exploration', 'India ↔ USA', 'Road Trips'],
-  },
-  {
-    id: 'reading',
-    title: 'Reading',
-    description: 'Continuous learning beyond the classroom',
-    icon: Book,
-    gradient: 'from-emerald-500 to-green-500',
-    details: ['Technical Literature', 'Finance Books', 'Self-Improvement', 'Biographies'],
-  },
-  {
-    id: 'coffee',
-    title: 'Coffee',
-    description: 'Fuel for late-night coding sessions',
-    icon: Coffee,
-    gradient: 'from-orange-600 to-amber-600',
-    details: ['Espresso Enthusiast', 'Café Explorer', 'Cold Brew Lover', 'Study Companion'],
-  },
-];
+const hobbies: Hobby[] = profile.interests.map((title, i) => ({
+  id: title, title, description: 'Outside of engineering and research',
+  icon: i < 2 ? Book : title === 'Travelling' ? Plane : title === 'Chess' ? Calculator : Dumbbell,
+  gradient: 'from-primary to-accent', details: [title],
+}));
 
 export default function Hobbies() {
   const containerRef = useRef<HTMLDivElement>(null);
