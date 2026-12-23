@@ -1,5 +1,5 @@
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { useRef, useState, useCallback, useMemo } from 'react';
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
+import { useRef, useState, useCallback, useMemo, useEffect } from 'react';
 
 interface FunctionGraphProps {
   className?: string;
@@ -26,6 +26,7 @@ export default function FunctionGraph({
   const [activeFunction, setActiveFunction] = useState(0);
   const [isAnimating, setIsAnimating] = useState(true);
   const [animationPhase, setAnimationPhase] = useState(0);
+  const reducedMotion = useReducedMotion();
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -36,8 +37,8 @@ export default function FunctionGraph({
   const springProgress = useSpring(progress, { stiffness: 50, damping: 20 });
   
   // Animation loop
-  useState(() => {
-    if (typeof window !== 'undefined') {
+  useEffect(() => {
+    if (isAnimating && !reducedMotion) {
       let animationFrame: number;
       const animate = () => {
         setAnimationPhase(prev => (prev + 0.02) % (Math.PI * 2));
@@ -46,7 +47,7 @@ export default function FunctionGraph({
       animationFrame = requestAnimationFrame(animate);
       return () => cancelAnimationFrame(animationFrame);
     }
-  });
+  }, [isAnimating, reducedMotion]);
   
   const width = 400;
   const height = 200;
