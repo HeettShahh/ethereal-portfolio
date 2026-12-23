@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type ThemeName = 'professional' | 'galaxy' | 'tech' | 'minimalist' | 'math' | 'stock' | 'glass';
+import { themeConfig, type ThemeName } from '@/data/themes';
+export { themeConfig, type ThemeName } from '@/data/themes';
 export type ColorMode = 'light' | 'dark';
 
 interface ThemeContextType {
@@ -12,50 +13,6 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-export const themeConfig: Record<ThemeName, { 
-  name: string; 
-  description: string; 
-  darkOnly?: boolean;
-  icon: string;
-}> = {
-  professional: { 
-    name: 'Professional', 
-    description: 'Clean navy/slate aesthetic',
-    icon: '💼'
-  },
-  galaxy: { 
-    name: 'Black Hole', 
-    description: 'Orbital geometry in cosmic violet',
-    darkOnly: true,
-    icon: '🌌'
-  },
-  tech: { 
-    name: 'Tech', 
-    description: 'Modern emerald/green circuits',
-    icon: '💻'
-  },
-  minimalist: { 
-    name: 'Minimalist', 
-    description: 'Pure black/white geometry',
-    icon: '⬜'
-  },
-  math: { 
-    name: 'Math', 
-    description: 'Academic gold/amber',
-    icon: '📐'
-  },
-  stock: { 
-    name: 'Stock', 
-    description: 'Financial cyan/teal',
-    icon: '📈'
-  },
-  glass: { 
-    name: 'Glass', 
-    description: 'Frosted glassmorphism',
-    icon: '🔮'
-  },
-};
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeName>(() => {

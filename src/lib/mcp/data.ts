@@ -3,6 +3,7 @@
  * Derived from src/data/profile.ts so it always matches the site.
  */
 import * as site from "../../data/profile";
+import { themeConfig } from '../../data/themes';
 
 export const profile = {
   name: site.profile.name,
@@ -40,4 +41,4 @@ export const certifications = site.certifications;
 
 export const sections = ["Hero", "About", "Experience", "Projects", "Skills", "Education", "Contact", "Lab"];
 
-export const themes = ["Professional", "Black Hole", "Tech", "Minimalist", "Math", "Stock", "Glass"];
+export const themes = Object.values(themeConfig).map(theme => theme.name);

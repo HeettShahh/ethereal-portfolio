@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRef, useEffect, KeyboardEvent } from 'react';
 import { Terminal as TerminalIcon, X } from 'lucide-react';
 import { useTerminal } from '@/contexts/TerminalContext';
@@ -76,14 +76,12 @@ export default function Terminal() {
       </motion.button>
 
       {/* Terminal Window */}
-      <AnimatePresence>
         {isOpen && (
           <motion.div
             role="region" aria-label="Portfolio terminal"
-            className="fixed inset-4 md:inset-auto md:bottom-24 md:right-6 md:w-[600px] md:h-[400px] z-50"
+            className="fixed top-24 bottom-24 left-4 right-4 md:inset-auto md:bottom-24 md:right-6 md:w-[600px] md:h-[400px] z-50"
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ type: 'spring', damping: 20 }}
           >
             <div className="w-full h-full rounded-lg overflow-hidden shadow-2xl border border-border flex flex-col bg-card">
@@ -160,7 +158,6 @@ export default function Terminal() {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
     </>
   );
 }

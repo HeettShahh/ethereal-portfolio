@@ -1,8 +1,9 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send, Bot, User, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
+import { usePanel } from '@/contexts/PanelContext';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -18,8 +19,9 @@ const SUGGESTED_QUESTIONS = [
   "Why should we hire Heet?",
 ];
 
-export default function ChatBot({ initiallyOpen = false }: { initiallyOpen?: boolean }) {
-  const [isOpen, setIsOpen] = useState(initiallyOpen);
+export default function ChatBot() {
+  const { activePanel, togglePanel, closePanel } = usePanel();
+  const isOpen = activePanel === 'assistant';
   const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', content: "Hello, I'm Heet Shah's portfolio assistant. Ask about his experience, projects, skills, or availability. You can also ask from the terminal with `ask <question>`." }
   ]);
@@ -121,7 +123,7 @@ export default function ChatBot({ initiallyOpen = false }: { initiallyOpen?: boo
       <motion.button
         aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
         aria-expanded={isOpen}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => togglePanel('assistant')}
         className={cn(
           'fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full',
           'bg-primary border border-primary/20',
@@ -138,14 +140,12 @@ export default function ChatBot({ initiallyOpen = false }: { initiallyOpen?: boo
       </motion.button>
 
       {/* Chat Window */}
-      <AnimatePresence>
         {isOpen && (
           <motion.div
             role="region" aria-label="Portfolio assistant conversation"
             className="fixed bottom-24 left-6 z-50 w-[360px] max-w-[calc(100vw-3rem)] h-[500px] max-h-[70vh]"
             initial={{ opacity: 0, y: 30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.9 }}
             transition={{ type: 'spring', damping: 20 }}
           >
             <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-border/50 flex flex-col glass-strong">
@@ -158,7 +158,7 @@ export default function ChatBot({ initiallyOpen = false }: { initiallyOpen?: boo
                   <h3 className="text-sm font-semibold">Portfolio Assistant</h3>
                   <p className="text-xs text-muted-foreground">Ask about my career & skills</p>
                 </div>
-                <span className="ml-auto h-2 w-2 rounded-full bg-accent" />
+                <button aria-label="Close assistant window" onClick={() => closePanel('assistant')} className="ml-auto rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"><X className="h-4 w-4" /></button>
               </div>
 
               {/* Messages */}
@@ -249,7 +249,6 @@ export default function ChatBot({ initiallyOpen = false }: { initiallyOpen?: boo
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
     </>
   );
 }

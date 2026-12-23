@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 import { useTheme, ThemeName, themeConfig } from './ThemeContext';
 import { profile, experience, projects, skills, education, honors, certifications, RESUME_URL } from '@/data/profile';
+import { usePanel } from './PanelContext';
 
 interface Command {
   input: string;
@@ -138,7 +139,8 @@ async function askAssistant(question: string): Promise<string> {
 
 export function TerminalProvider({ children }: { children: React.ReactNode }) {
   const { theme, setTheme } = useTheme();
-  const [isOpen, setIsOpen] = useState(false);
+  const { activePanel, togglePanel, closePanel } = usePanel();
+  const isOpen = activePanel === 'terminal';
   const [history, setHistory] = useState<Command[]>([
     {
       input: '',
@@ -173,14 +175,14 @@ export function TerminalProvider({ children }: { children: React.ReactNode }) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.key === '`') {
         e.preventDefault();
-        setIsOpen(prev => !prev);
+        togglePanel('terminal');
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [togglePanel]);
 
-  const toggleTerminal = useCallback(() => setIsOpen(prev => !prev), []);
+  const toggleTerminal = useCallback(() => togglePanel('terminal'), [togglePanel]);
   
   const clearHistory = useCallback(() => {
     setHistory([{ input: '', output: 'Terminal cleared.', timestamp: new Date(), type: 'system' }]);
@@ -295,13 +297,13 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'theme': {
-        const themeName = args[0] as ThemeName;
+        const themeName = (Object.keys(themeConfig).find(key => themeConfig[key as ThemeName].name.toLowerCase() === args[0]) || args[0]) as ThemeName;
         if (themeName && themeConfig[themeName]) {
           setTheme(themeName);
-          addToHistory(`🎨 Theme changed to ${themeConfig[themeName].name}! ${themeConfig[themeName].icon}`, 'success');
+          addToHistory(`Theme changed to ${themeConfig[themeName].name}.`, 'success');
           triggerAnimation('theme-change');
         } else {
-          const themes = Object.entries(themeConfig).map(([key, val]) => `  ${val.icon} ${key.padEnd(14)} - ${val.description}`).join('\n');
+          const themes = Object.values(themeConfig).map(val => `  ${val.name.toLowerCase().padEnd(14)} - ${val.description}`).join('\n');
           addToHistory(`Available themes:\n${themes}\n\nUsage: theme <name>`, 'output');
         }
         break;
@@ -417,7 +419,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'money':
-        addToHistory("💰 Check the Stock Market playground! Heet's into quant finance.", 'output');
+        addToHistory('Explore quantitative and systems work in the Engineering Lab at /lab.', 'output');
         break;
 
       case 'work':
@@ -425,7 +427,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'play':
-        addToHistory('🎮 Check out the Skill Arcade in the playgrounds! Mini-games await.', 'success');
+        addToHistory('The Lab is an engineering workspace. Visit /lab for algorithm analysis, scientific computing, and the traffic-monitoring case study.', 'success');
         break;
 
       case 'code':
@@ -433,7 +435,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
         break;
 
       case 'debug':
-        addToHistory(`🐛 Debugging Heet's portfolio...\n\n   Found 0 bugs (suspicious)\n   Found 7 playgrounds ✅\n   Found 1 genius developer 🧠`, 'success');
+        addToHistory('Portfolio tools: seven visual palettes, an engineering Lab, a career assistant, and this terminal.', 'success');
         break;
 
       case 'deploy':
@@ -479,7 +481,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
 📁 Sections available:
   hero/        about/       skills/      projects/
   experience/  education/   hobbies/     contact/
-  certificates/  playgrounds/
+  certificates/  lab/
         `, 'output');
         break;
 
@@ -497,7 +499,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
 
       case 'exit':
         addToHistory('👋 Closing terminal... Come back anytime!', 'success');
-        setTimeout(() => setIsOpen(false), 500);
+        closePanel('terminal');
         break;
 
       case 'matrix':
@@ -622,7 +624,7 @@ Type 'experience', 'projects', 'skills', or 'resume' for more.`, 'success');
     }
 
     setCurrentInput('');
-  }, [clearHistory, theme, setTheme, triggerAnimation]);
+  }, [clearHistory, theme, setTheme, triggerAnimation, closePanel]);
 
   return (
     <TerminalContext.Provider value={{ isOpen, history, currentInput, suggestions, toggleTerminal, setCurrentInput, executeCommand, clearHistory }}>
