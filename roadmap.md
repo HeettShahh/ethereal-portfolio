@@ -1,7 +1,7 @@
 # Roadmap
-- [ ] Rename all theme labels by their visual appearance.
-- [ ] Replace the Lab games with a professional engineering workspace.
-- [ ] Enforce one open assistant/terminal panel, including shortcuts, and verify desktop/mobile behavior.
+- [x] Rename all theme labels by their visual appearance, including terminal and agent connection data.
+- [x] Replace the Lab games with algorithm analysis, scientific computing, and a systems case study available across all palettes.
+- [x] Enforce one open assistant/terminal panel, including shortcuts; verify desktop, current preview size, and mobile behavior.
 - [x] Synchronize new research experience and ended tutoring across portfolio, terminal, assistant, and agent connection.
 - [x] Reduce shared animation/rendering overhead and split secondary page/demo loading.
 - [x] Refine the formal visual presentation and mobile accessibility across themes.
