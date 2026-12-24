@@ -1,5 +1,6 @@
 - Portfolio content lives in src/data/profile.ts and the main page uses src/components/pro; analytical demonstrations render only on /lab. Why: one source of truth for resume facts, with professional presentation on both pages.
 - Theme metadata lives in src/data/themes.ts; preserve stable palette IDs while using its labels everywhere. Why: saved choices and outside-assistant theme names must stay consistent.
 - Assistant and terminal visibility use PanelProvider; page-level providers wrap both tools and TerminalProvider. Why: buttons, shortcuts, and close actions must share one exclusive panel state.
+- Panel and terminal context identities persist in import.meta.hot.data during preview refresh; production creates ordinary isolated contexts. Why: refreshed consumers must remain connected to mounted providers without storing user state globally.
 - Live stock quotes come from the stock-quotes backend function via the Finnhub connector; the browser never holds the key. Why: keeps the API key server-side and under the free rate limit.
 - Assistant portfolio facts are generated into supabase/functions/_shared/portfolio-data.ts with `bun scripts/sync-assistant-profile.ts` after changes to src/data/profile.ts; synchronization is tested. Why: deployed functions cannot import frontend files, but career facts must not drift.

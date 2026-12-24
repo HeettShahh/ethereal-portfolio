@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useReducer, type ReactNode } from 'react';
+import { useCallback, useContext, useReducer, type ReactNode } from 'react';
+import { refreshContext } from '@/lib/refresh-context';
 
 export type Panel = 'assistant' | 'terminal';
 type PanelAction = { type: 'open' | 'toggle' | 'close'; panel: Panel };
@@ -9,12 +10,12 @@ export function panelReducer(active: Panel | null, action: PanelAction): Panel |
   return action.panel;
 }
 
-const PanelContext = createContext<{
+const PanelContext = refreshContext<{
   activePanel: Panel | null;
   openPanel: (panel: Panel) => void;
   closePanel: (panel: Panel) => void;
   togglePanel: (panel: Panel) => void;
-} | null>(null);
+} | null>('portfolioPanelContext', null, import.meta.hot?.data);
 
 export function PanelProvider({ children }: { children: ReactNode }) {
   const [activePanel, dispatch] = useReducer(panelReducer, null);

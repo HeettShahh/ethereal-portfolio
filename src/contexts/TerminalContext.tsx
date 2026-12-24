@@ -1,7 +1,8 @@
-import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
+import React, { useContext, useState, useCallback, useRef, useEffect } from 'react';
 import { useTheme, ThemeName, themeConfig } from './ThemeContext';
 import { profile, experience, projects, skills, education, honors, certifications, RESUME_URL } from '@/data/profile';
 import { usePanel } from './PanelContext';
+import { refreshContext } from '@/lib/refresh-context';
 
 interface Command {
   input: string;
@@ -21,7 +22,7 @@ interface TerminalContextType {
   clearHistory: () => void;
 }
 
-const TerminalContext = createContext<TerminalContextType | undefined>(undefined);
+const TerminalContext = refreshContext<TerminalContextType | undefined>('portfolioTerminalContext', undefined, import.meta.hot?.data);
 
 const AVAILABLE_COMMANDS = [
   'help', 'ask', 'about', 'skills', 'projects', 'experience', 'contact',
